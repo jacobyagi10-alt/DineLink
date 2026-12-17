@@ -1,128 +1,153 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#104b35">
+  <meta name="theme-color" content="#a9152b">
+  <meta name="description" content="DineLink — Every Restaurant. One Platform.">
   <title>DineLink — Every Restaurant. One Platform.</title>
 
   <style>
     :root {
-      --green: #104b35;
-      --green2: #137b52;
-      --gold: #d5ad55;
-      --cream: #f8f8f3;
+      --red: #a9152b;
+      --red-dark: #760d20;
+      --red-light: #d52b43;
+      --gold: #d8b45b;
+      --cream: #faf8f5;
       --white: #ffffff;
-      --text: #19251f;
-      --muted: #758078;
-      --border: #e7ebe7;
-      --red: #b83c3c;
+      --text: #252328;
+      --muted: #817b80;
+      --border: #eee8e8;
+      --success: #16834d;
+      --danger: #b42332;
+      --shadow: 0 12px 35px rgba(65, 15, 25, .07);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: Inter, Arial, Helvetica, sans-serif;
       background: var(--cream);
       color: var(--text);
     }
 
-    button, input, textarea {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
 
     .topbar {
-      background: var(--green);
+      background: linear-gradient(110deg, var(--red-dark), var(--red));
       color: white;
-      padding: 16px 6%;
+      padding: 15px 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 15px;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 100;
+      box-shadow: 0 5px 22px #520c1c30;
     }
 
     .brand {
-      font-size: 24px;
+      font-size: 27px;
       font-weight: 900;
-      letter-spacing: -1px;
+      letter-spacing: -1.4px;
     }
 
     .brand span { color: var(--gold); }
 
     .tagline {
-      font-size: 11px;
-      color: #d8e5dc;
-      margin-top: 3px;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      color: #f4dfe2;
+      margin-top: 4px;
     }
 
     .nav-actions {
       display: flex;
-      gap: 9px;
       align-items: center;
+      gap: 9px;
     }
 
     .btn {
       border: 0;
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 12px 17px;
-      font-weight: 700;
+      font-weight: 750;
       transition: .2s;
     }
 
-    .btn:hover { opacity: .88; }
+    .btn:hover { transform: translateY(-1px); }
 
-    .btn-gold {
-      background: var(--gold);
-      color: #17251c;
-    }
-
-    .btn-green {
-      background: var(--green2);
+    .btn-red {
+      background: var(--red);
       color: white;
     }
 
+    .btn-gold {
+      background: var(--gold);
+      color: #291d0c;
+    }
+
     .btn-outline {
-      border: 1px solid #ffffff70;
+      border: 1px solid #ffffff80;
       background: transparent;
       color: white;
     }
 
     .btn-light {
-      background: #edf4ef;
-      color: var(--green);
+      background: #fff0f1;
+      color: var(--red);
+    }
+
+    .btn-dark {
+      background: #30252a;
+      color: white;
+    }
+
+    .btn-small {
+      padding: 8px 12px;
+      font-size: 12px;
     }
 
     .hero {
-      background: linear-gradient(120deg, #104b35, #176c49);
+      background:
+        radial-gradient(circle at 85% 20%, #e84c5d55, transparent 30%),
+        linear-gradient(125deg, #710d20, #a9152b 60%, #c52a40);
       color: white;
-      padding: 75px 7% 85px;
       text-align: center;
+      padding: 82px 7% 90px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      color: var(--gold);
+      border: 1px solid #d8b45b70;
+      border-radius: 30px;
+      padding: 8px 15px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      margin-bottom: 22px;
     }
 
     .hero h1 {
-      font-size: clamp(34px, 6vw, 58px);
-      max-width: 800px;
-      margin: 0 auto 18px;
-      line-height: 1.1;
+      font-size: clamp(36px, 6vw, 62px);
+      max-width: 850px;
+      margin: auto auto 18px;
+      line-height: 1.08;
+      letter-spacing: -2px;
     }
 
     .hero h1 span { color: var(--gold); }
 
     .hero p {
-      max-width: 620px;
-      margin: 0 auto 28px;
-      color: #e1eee6;
-      line-height: 1.7;
+      max-width: 650px;
+      margin: 0 auto 30px;
+      color: #f7e7e9;
+      line-height: 1.8;
       font-size: 16px;
     }
 
@@ -135,7 +160,7 @@
 
     .section {
       padding: 48px 6%;
-      max-width: 1250px;
+      max-width: 1280px;
       margin: auto;
     }
 
@@ -149,40 +174,51 @@
     }
 
     h2 { margin: 0 0 8px; }
-
+    h3 { margin-top: 0; }
     .muted { color: var(--muted); }
 
     .search {
       width: 100%;
-      max-width: 400px;
-      padding: 14px;
+      max-width: 390px;
+      padding: 14px 16px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       outline: none;
       background: white;
     }
 
+    .search:focus,
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--red-light);
+      box-shadow: 0 0 0 3px #a9152b12;
+    }
+
     .restaurant-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
       gap: 20px;
     }
 
     .restaurant-card {
       background: white;
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 17px;
       overflow: hidden;
-      box-shadow: 0 4px 18px #00000006;
+      box-shadow: var(--shadow);
+      transition: .2s;
     }
 
+    .restaurant-card:hover { transform: translateY(-3px); }
+
     .restaurant-cover {
-      height: 145px;
-      background: linear-gradient(130deg, #dce9df, #b6cdbb);
+      height: 155px;
+      background: linear-gradient(130deg, #f6dfe2, #ead1ba);
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 48px;
+      font-size: 50px;
       overflow: hidden;
     }
 
@@ -192,20 +228,13 @@
       object-fit: cover;
     }
 
-    .restaurant-info { padding: 17px; }
-
+    .restaurant-info { padding: 18px; }
     .restaurant-info h3 { margin: 0 0 8px; }
 
     .restaurant-info p {
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.6;
       color: var(--muted);
-    }
-
-    .restaurant-info a {
-      color: var(--green2);
-      font-weight: bold;
-      text-decoration: none;
     }
 
     .features {
@@ -218,65 +247,66 @@
     .feature {
       background: white;
       border: 1px solid var(--border);
-      padding: 23px;
-      border-radius: 13px;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 5px 20px #00000005;
     }
 
-    .feature-icon { font-size: 30px; }
-    .feature h3 { margin-bottom: 8px; }
+    .feature-icon { font-size: 31px; }
+    .feature h3 { margin: 13px 0 8px; }
 
     .feature p {
       color: var(--muted);
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.7;
+      margin-bottom: 0;
     }
 
     .panel {
       background: white;
       padding: 25px;
-      border-radius: 15px;
+      border-radius: 17px;
       border: 1px solid var(--border);
       margin-bottom: 20px;
+      box-shadow: var(--shadow);
     }
 
     .hidden { display: none !important; }
 
-    .form-group { margin-bottom: 16px; }
+    .form-group { margin-bottom: 17px; }
 
     .form-group label {
       display: block;
-      margin-bottom: 7px;
-      font-weight: 700;
+      margin-bottom: 8px;
+      font-weight: 750;
       font-size: 13px;
     }
 
     .form-group input,
-    .form-group textarea {
+    .form-group textarea,
+    .form-group select {
       width: 100%;
-      padding: 13px;
+      padding: 14px;
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 10px;
       outline: none;
-      background: #fff;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--green2);
+      background: white;
+      color: var(--text);
     }
 
     .form-group textarea {
-      min-height: 90px;
+      min-height: 95px;
       resize: vertical;
     }
 
     .message {
-      padding: 12px;
-      border-radius: 8px;
+      padding: 13px;
+      border-radius: 10px;
       font-size: 13px;
-      margin: 12px 0;
+      margin: 13px 0;
       display: none;
-      line-height: 1.5;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
     }
 
     .message.error {
@@ -300,34 +330,125 @@
     }
 
     .status {
-      font-size: 12px;
-      padding: 7px 10px;
-      border-radius: 20px;
-      background: #e9f5ec;
+      font-size: 11px;
+      padding: 8px 12px;
+      border-radius: 30px;
+      background: #eaf7ed;
       color: #17663a;
+      font-weight: 750;
     }
 
-    footer {
-      background: #0b3425;
+    .status.private {
+      background: #fff2df;
+      color: #98601b;
+    }
+
+    .dashboard-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0 15px;
+      margin-bottom: 18px;
+    }
+
+    .dash-tab {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      color: #61575b;
+      padding: 11px 15px;
+      font-weight: 700;
+    }
+
+    .dash-tab.active {
+      background: var(--red);
       color: white;
-      padding: 30px 6%;
-      text-align: center;
-      font-size: 13px;
+      border-color: var(--red);
     }
 
-    footer span { color: var(--gold); }
+    .dashboard-page { display: none; }
+    .dashboard-page.active { display: block; }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 13px;
+      margin: 20px 0;
+    }
+
+    .stat-card {
+      background: #fffafa;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 17px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 24px;
+      margin-top: 8px;
+      color: var(--red);
+    }
+
+    .stat-card span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .restaurant-row {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .restaurant-row:last-child { border-bottom: 0; }
+
+    .settings-note {
+      background: #fff7e8;
+      color: #76551b;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 15px 0;
+    }
 
     .loading {
       color: var(--muted);
       padding: 25px 0;
     }
 
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+
+    footer {
+      background: #2b1018;
+      color: white;
+      padding: 35px 6%;
+      text-align: center;
+      font-size: 13px;
+      margin-top: 30px;
+    }
+
+    footer .brand { font-size: 25px; }
+    footer span { color: var(--gold); }
+
+    .footer-muted { color: #cbbdc1; }
+
     @media(max-width: 600px) {
       .topbar { padding: 13px 4%; }
-      .brand { font-size: 21px; }
-      .hero { padding: 60px 6%; }
+      .brand { font-size: 23px; }
+      .tagline { font-size: 8px; letter-spacing: .8px; }
+      .nav-actions { gap: 6px; }
+      .nav-actions .btn { padding: 10px 11px; font-size: 11px; }
+      .hero { padding: 62px 6%; }
+      .hero h1 { letter-spacing: -1px; }
       .section { padding: 35px 5%; }
-      .nav-actions .btn { padding: 10px; font-size: 12px; }
+      .panel { padding: 19px; }
+      .dashboard-nav { margin-right: -5px; }
     }
   </style>
 </head>
@@ -348,6 +469,7 @@
 
 <main>
   <section class="hero" id="home">
+    <div class="hero-label">THE RESTAURANT PLATFORM</div>
     <h1>Discover Restaurants.<br><span>Connect Through Food.</span></h1>
     <p>
       Every restaurant deserves its own digital home.
@@ -401,29 +523,32 @@
       <div class="feature">
         <div class="feature-icon">📴</div>
         <h3>Offline Ready</h3>
-        <p>Our planned offline-first system will support cached menus and locally saved orders.</p>
+        <p>DineLink is being built with offline support for cached information and locally saved work.</p>
       </div>
     </div>
   </section>
 
+  <!-- AUTHENTICATION -->
   <section class="section hidden" id="authSection">
-    <div class="panel" style="max-width:480px;margin:auto">
+    <div class="panel" style="max-width:490px;margin:auto">
       <h2 id="authTitle">Sign in to DineLink</h2>
       <p class="muted">Use your email address to receive a sign-in code.</p>
 
       <div class="form-group">
         <label>Email address</label>
-        <input type="email" id="authEmail" placeholder="you@example.com">
+        <input type="email" id="authEmail" placeholder="you@example.com"
+          autocomplete="email">
       </div>
 
-      <button class="btn btn-green" id="sendCodeBtn" style="width:100%">
+      <button class="btn btn-red" id="sendCodeBtn" style="width:100%">
         Send verification code
       </button>
 
       <div id="otpArea" class="hidden">
         <div class="form-group" style="margin-top:18px">
           <label>Verification code</label>
-          <input id="authCode" inputmode="numeric" placeholder="Enter email code">
+          <input id="authCode" inputmode="numeric"
+            autocomplete="one-time-code" placeholder="Enter email code">
         </div>
         <button class="btn btn-gold" id="verifyCodeBtn" style="width:100%">
           Verify and sign in
@@ -437,67 +562,247 @@
     </div>
   </section>
 
+  <!-- DASHBOARD -->
   <section class="section hidden" id="dashboardSection">
     <div class="panel">
       <div class="dashboard-header">
         <div>
-          <h2>Restaurant Dashboard</h2>
+          <h2>Welcome to DineLink</h2>
           <p class="muted" id="userEmail"></p>
         </div>
-        <span class="status">Connected account</span>
+        <span class="status">Account connected</span>
       </div>
 
-      <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
-
-      <h3>Register Your Restaurant</h3>
-      <p class="muted">Create your restaurant's public DineLink page.</p>
-
-      <div class="form-group">
-        <label>Restaurant name</label>
-        <input id="restaurantName" placeholder="Example: Juba Food House">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span>Your restaurants</span>
+          <strong id="restaurantCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Account</span>
+          <strong style="font-size:17px">Active</strong>
+        </div>
+        <div class="stat-card">
+          <span>Platform</span>
+          <strong style="font-size:17px">DineLink</strong>
+        </div>
       </div>
-
-      <div class="form-group">
-        <label>Restaurant description</label>
-        <textarea id="restaurantDescription"
-          placeholder="Tell customers about your restaurant"></textarea>
-      </div>
-
-      <div class="form-group">
-        <label>Restaurant phone</label>
-        <input id="restaurantPhone" placeholder="+211...">
-      </div>
-
-      <div class="form-group">
-        <label>Restaurant address</label>
-        <input id="restaurantAddress" placeholder="Example: Juba, South Sudan">
-      </div>
-
-      <div class="form-group">
-        <label>Currency</label>
-        <input value="SSP" disabled>
-      </div>
-
-      <button class="btn btn-green" id="createRestaurantBtn">
-        Create Restaurant
-      </button>
-
-      <div id="restaurantMessage" class="message"></div>
     </div>
 
-    <div class="panel">
-      <h3>Your Restaurants</h3>
-      <div id="myRestaurants" class="loading">Loading your restaurants...</div>
+    <div class="dashboard-nav">
+      <button class="dash-tab active" data-page="overviewPage">Overview</button>
+      <button class="dash-tab" data-page="registerPage">Add Restaurant</button>
+      <button class="dash-tab" data-page="myRestaurantsPage">My Restaurants</button>
+      <button class="dash-tab" data-page="settingsPage">Settings</button>
     </div>
 
-    <button class="btn btn-light" id="logoutBtn">Sign out</button>
+    <!-- OVERVIEW -->
+    <div class="dashboard-page active" id="overviewPage">
+      <div class="panel">
+        <h3>Dashboard Overview</h3>
+        <p class="muted">
+          Manage your restaurants and account from this dashboard.
+        </p>
+        <button class="btn btn-red" id="overviewAddBtn">
+          + Register a Restaurant
+        </button>
+        <button class="btn btn-light" id="overviewSettingsBtn">
+          Open Settings
+        </button>
+      </div>
+
+      <div class="panel">
+        <h3>Recent Restaurants</h3>
+        <div id="overviewRestaurants" class="loading">
+          Loading your restaurants...
+        </div>
+      </div>
+    </div>
+
+    <!-- REGISTER RESTAURANT -->
+    <div class="dashboard-page" id="registerPage">
+      <div class="panel">
+        <h3>Register Your Restaurant</h3>
+        <p class="muted">Create your restaurant's public DineLink page.</p>
+
+        <div class="form-group">
+          <label>Restaurant name</label>
+          <input id="restaurantName" placeholder="Example: Juba Food House">
+        </div>
+
+        <div class="form-group">
+          <label>Restaurant description</label>
+          <textarea id="restaurantDescription"
+            placeholder="Tell customers about your restaurant"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Restaurant phone</label>
+          <input id="restaurantPhone" type="tel" placeholder="+211...">
+        </div>
+
+        <div class="form-group">
+          <label>Restaurant address</label>
+          <input id="restaurantAddress"
+            placeholder="Example: Juba, South Sudan">
+        </div>
+
+        <div class="form-group">
+          <label>Default currency</label>
+          <select id="restaurantCurrency">
+            <option value="SSP">SSP — South Sudanese Pound</option>
+            <option value="USD">USD — US Dollar</option>
+            <option value="KES">KES — Kenyan Shilling</option>
+            <option value="UGX">UGX — Ugandan Shilling</option>
+          </select>
+        </div>
+
+        <button class="btn btn-red" id="createRestaurantBtn">
+          Create Restaurant
+        </button>
+
+        <div id="restaurantMessage" class="message"></div>
+      </div>
+    </div>
+
+    <!-- MY RESTAURANTS -->
+    <div class="dashboard-page" id="myRestaurantsPage">
+      <div class="panel">
+        <div class="dashboard-header">
+          <div>
+            <h3>Your Restaurants</h3>
+            <p class="muted">Restaurants registered under your account.</p>
+          </div>
+          <button class="btn btn-red btn-small" id="myAddBtn">
+            + Add
+          </button>
+        </div>
+        <div id="myRestaurants" class="loading">
+          Loading your restaurants...
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="dashboard-page" id="settingsPage">
+      <div class="panel">
+        <h3>Account Settings</h3>
+        <p class="muted">Manage your DineLink preferences.</p>
+
+        <div class="form-group">
+          <label>Account email</label>
+          <input id="settingsEmail" disabled>
+        </div>
+
+        <div class="form-group">
+          <label>Interface language</label>
+          <select id="settingsLanguage">
+            <option value="en">English</option>
+            <option value="ar">العربية — Arabic</option>
+            <option value="sw">Kiswahili</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Preferred currency</label>
+          <select id="settingsCurrency">
+            <option value="SSP">SSP</option>
+            <option value="USD">USD</option>
+            <option value="KES">KES</option>
+            <option value="UGX">UGX</option>
+          </select>
+        </div>
+
+        <button class="btn btn-red" id="savePreferencesBtn">
+          Save Preferences
+        </button>
+        <div id="preferencesMessage" class="message"></div>
+
+        <hr class="divider">
+
+        <h3>Restaurant Settings</h3>
+        <p class="muted">Choose a restaurant to edit its details.</p>
+
+        <div class="form-group">
+          <label>Select restaurant</label>
+          <select id="settingsRestaurant">
+            <option value="">No restaurant selected</option>
+          </select>
+        </div>
+
+        <div id="restaurantSettingsFields" class="hidden">
+          <div class="form-group">
+            <label>Restaurant name</label>
+            <input id="editRestaurantName">
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="editRestaurantDescription"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Phone</label>
+            <input id="editRestaurantPhone">
+          </div>
+
+          <div class="form-group">
+            <label>Address</label>
+            <input id="editRestaurantAddress">
+          </div>
+
+          <div class="form-group">
+            <label>Restaurant currency</label>
+            <select id="editRestaurantCurrency">
+              <option value="SSP">SSP</option>
+              <option value="USD">USD</option>
+              <option value="KES">KES</option>
+              <option value="UGX">UGX</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Restaurant language</label>
+            <select id="editRestaurantLanguage">
+              <option value="en">English</option>
+              <option value="ar">Arabic</option>
+              <option value="sw">Kiswahili</option>
+            </select>
+          </div>
+
+          <button class="btn btn-red" id="saveRestaurantSettingsBtn">
+            Save Restaurant Changes
+          </button>
+          <div id="restaurantSettingsMessage" class="message"></div>
+        </div>
+
+        <div class="settings-note">
+          Restaurant settings are saved to your Supabase database.
+          Your personal language and currency preferences are saved on this device.
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Account Security</h3>
+        <p class="muted">
+          Sign out of your DineLink account on this device.
+        </p>
+        <button class="btn btn-light" id="logoutBtn">Sign Out</button>
+      </div>
+
+      <div class="panel">
+        <h3>About DineLink</h3>
+        <p class="muted">Every Restaurant. One Platform.</p>
+        <p class="muted" style="font-size:12px">Version 2.0.0</p>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
   <div class="brand">Dine<span>Link</span></div>
   <p>Every Restaurant. One Platform.</p>
-  <p>© 2026 DineLink. All rights reserved.</p>
+  <p class="footer-muted">© 2026 DineLink. All rights reserved.</p>
 </footer>
 
 <script type="module">
@@ -508,22 +813,33 @@
   const SUPABASE_URL = "https://mfagpfrqasmrnytcrpxz.supabase.co";
   const SUPABASE_KEY = "sb_publishable_gpzRYh9_FhL1xjDIzgBCBQ_EoKY7UkP";
 
-  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  });
 
   const $ = id => document.getElementById(id);
 
   let currentUser = null;
   let restaurants = [];
+  let selectedRestaurant = null;
+  let loadingInterface = false;
 
   function showMessage(id, message, type = "error") {
     const element = $(id);
+    if (!element) return;
     element.textContent = message;
     element.className = "message " + type;
   }
 
   function clearMessage(id) {
-    $(id).textContent = "";
-    $(id).className = "message";
+    const element = $(id);
+    if (!element) return;
+    element.textContent = "";
+    element.className = "message";
   }
 
   function showSection(id) {
@@ -533,7 +849,7 @@
 
     if (id) {
       $(id).classList.remove("hidden");
-      $(id).scrollIntoView({ behavior: "smooth" });
+      $(id).scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
@@ -541,6 +857,36 @@
     showSection("authSection");
     $("authEmail").focus();
   }
+
+  function showDashboardPage(pageId) {
+    document.querySelectorAll(".dashboard-page").forEach(page => {
+      page.classList.remove("active");
+    });
+
+    document.querySelectorAll(".dash-tab").forEach(tab => {
+      tab.classList.toggle("active", tab.dataset.page === pageId);
+    });
+
+    $(pageId).classList.add("active");
+  }
+
+  document.querySelectorAll(".dash-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      showDashboardPage(tab.dataset.page);
+    });
+  });
+
+  $("overviewAddBtn").addEventListener("click", () =>
+    showDashboardPage("registerPage")
+  );
+
+  $("myAddBtn").addEventListener("click", () =>
+    showDashboardPage("registerPage")
+  );
+
+  $("overviewSettingsBtn").addEventListener("click", () =>
+    showDashboardPage("settingsPage")
+  );
 
   function makeSlug(name) {
     return name.toLowerCase()
@@ -560,11 +906,47 @@
     })[char]);
   }
 
-  // EMAIL SIGN IN
-  $("loginNav").addEventListener("click", openAuth);
+  // PREFERENCES
+  function loadPreferences() {
+    $("settingsLanguage").value =
+      localStorage.getItem("dinelink_language") || "en";
+
+    $("settingsCurrency").value =
+      localStorage.getItem("dinelink_currency") || "SSP";
+  }
+
+  $("savePreferencesBtn").addEventListener("click", () => {
+    localStorage.setItem(
+      "dinelink_language",
+      $("settingsLanguage").value
+    );
+
+    localStorage.setItem(
+      "dinelink_currency",
+      $("settingsCurrency").value
+    );
+
+    showMessage(
+      "preferencesMessage",
+      "Your preferences have been saved on this device.",
+      "success"
+    );
+  });
+
+  // NAVIGATION
+  $("loginNav").addEventListener("click", () => {
+    if (currentUser) {
+      showSection("dashboardSection");
+      showDashboardPage("overviewPage");
+    } else {
+      openAuth();
+    }
+  });
+
   $("registerNav").addEventListener("click", openAuth);
   $("heroRegister").addEventListener("click", openAuth);
 
+  // EMAIL SIGN IN
   $("sendCodeBtn").addEventListener("click", async () => {
     clearMessage("authMessage");
 
@@ -575,8 +957,9 @@
       return;
     }
 
-    $("sendCodeBtn").disabled = true;
-    $("sendCodeBtn").textContent = "Sending...";
+    const button = $("sendCodeBtn");
+    button.disabled = true;
+    button.textContent = "Sending...";
 
     try {
       const { error } = await supabase.auth.signInWithOtp({
@@ -587,6 +970,7 @@
       if (error) throw error;
 
       $("otpArea").classList.remove("hidden");
+
       showMessage(
         "authMessage",
         "Verification code sent. Check your email.",
@@ -595,8 +979,8 @@
     } catch (error) {
       showMessage("authMessage", error.message);
     } finally {
-      $("sendCodeBtn").disabled = false;
-      $("sendCodeBtn").textContent = "Send verification code";
+      button.disabled = false;
+      button.textContent = "Send verification code";
     }
   });
 
@@ -611,11 +995,12 @@
       return;
     }
 
-    $("verifyCodeBtn").disabled = true;
-    $("verifyCodeBtn").textContent = "Verifying...";
+    const button = $("verifyCodeBtn");
+    button.disabled = true;
+    button.textContent = "Verifying...";
 
     try {
-      const { error } = await supabase.auth.verifyOtp({
+      const { data, error } = await supabase.auth.verifyOtp({
         email,
         token,
         type: "email"
@@ -623,19 +1008,24 @@
 
       if (error) throw error;
 
-      const { data } = await supabase.auth.getSession();
-      currentUser = data.session?.user || null;
+      currentUser = data.user || data.session?.user || null;
+
+      if (!currentUser) {
+        const result = await supabase.auth.getUser();
+        if (result.error) throw result.error;
+        currentUser = result.data.user;
+      }
 
       await updateInterface();
     } catch (error) {
       showMessage("authMessage", error.message);
     } finally {
-      $("verifyCodeBtn").disabled = false;
-      $("verifyCodeBtn").textContent = "Verify and sign in";
+      button.disabled = false;
+      button.textContent = "Verify and sign in";
     }
   });
 
-  // RESTAURANT LISTING
+  // PUBLIC RESTAURANT DISCOVERY
   async function loadRestaurants() {
     $("restaurantList").innerHTML =
       '<div class="loading">Loading restaurants...</div>';
@@ -649,7 +1039,7 @@
     if (error) {
       $("restaurantList").textContent =
         "Could not load restaurants. Check your internet connection.";
-      console.error(error);
+      console.error("Public restaurant loading error:", error);
       return;
     }
 
@@ -672,7 +1062,7 @@
           <div class="restaurant-cover">
             ${
               image
-                ? `<img src="${safeText(image)}" alt="">`
+                ? `<img src="${safeText(image)}" alt="${safeText(restaurant.name)}">`
                 : "🍽️"
             }
           </div>
@@ -680,9 +1070,9 @@
             <h3>${safeText(restaurant.name)}</h3>
             <p>${safeText(restaurant.description || "Welcome to our restaurant.")}</p>
             <p>📍 ${safeText(restaurant.address || "Location not added")}</p>
-            <a href="#restaurants" data-restaurant="${safeText(restaurant.slug)}">
-              Restaurant page coming soon →
-            </a>
+            <span class="muted" style="font-size:12px">
+              DineLink restaurant
+            </span>
           </div>
         </article>
       `;
@@ -701,47 +1091,80 @@
     );
   });
 
-  // CREATE RESTAURANT
+  // AUTHENTICATED USER CHECK
+  async function getAuthenticatedUser() {
+    const { data: sessionData, error: sessionError } =
+      await supabase.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    if (!sessionData.session) {
+      currentUser = null;
+      throw new Error("Your session has expired. Please sign in again.");
+    }
+
+    const { data, error } = await supabase.auth.getUser();
+
+    if (error) throw error;
+
+    if (!data.user) {
+      currentUser = null;
+      throw new Error("We could not verify your account. Please sign in again.");
+    }
+
+    currentUser = data.user;
+    return data.user;
+  }
+
+  // CREATE RESTAURANT — AUTHENTICATED INSERT
   $("createRestaurantBtn").addEventListener("click", async () => {
     clearMessage("restaurantMessage");
-
-    if (!currentUser) {
-      showMessage("restaurantMessage", "Please sign in first.");
-      return;
-    }
-
-    const name = $("restaurantName").value.trim();
-    const description = $("restaurantDescription").value.trim();
-    const phone = $("restaurantPhone").value.trim();
-    const address = $("restaurantAddress").value.trim();
-
-    if (name.length < 2) {
-      showMessage("restaurantMessage", "Enter a restaurant name.");
-      return;
-    }
 
     const button = $("createRestaurantBtn");
     button.disabled = true;
     button.textContent = "Creating...";
 
     try {
+      // Always verify the current Supabase user immediately before inserting.
+      const user = await getAuthenticatedUser();
+
+      const name = $("restaurantName").value.trim();
+      const description = $("restaurantDescription").value.trim();
+      const phone = $("restaurantPhone").value.trim();
+      const address = $("restaurantAddress").value.trim();
+      const currency = $("restaurantCurrency").value;
+
+      if (name.length < 2) {
+        throw new Error("Enter a restaurant name with at least 2 characters.");
+      }
+
+      const restaurantPayload = {
+        owner_id: user.id,
+        name,
+        slug: makeSlug(name),
+        description,
+        phone,
+        address,
+        currency,
+        language: "en",
+        is_published: false
+      };
+
       const { data, error } = await supabase
         .from("restaurants")
-        .insert({
-          owner_id: currentUser.id,
-          name,
-          slug: makeSlug(name),
-          description,
-          phone,
-          address,
-          currency: "SSP",
-          language: "en",
-          is_published: false
-        })
-        .select()
+        .insert(restaurantPayload)
+        .select("id,name,description,phone,address,currency,language,is_published,slug,owner_id")
         .single();
 
-      if (error) throw error;
+      if (error) {
+        if (error.code === "42501" ||
+            (error.message || "").toLowerCase().includes("row-level security")) {
+          throw new Error(
+            "Supabase blocked this restaurant creation. The app sent your signed-in account ID, but the database rejected the insert. We need to inspect the RLS policy and owner-membership trigger."
+          );
+        }
+        throw error;
+      }
 
       showMessage(
         "restaurantMessage",
@@ -755,95 +1178,270 @@
       $("restaurantAddress").value = "";
 
       await loadMyRestaurants();
+      await loadRestaurants();
+      await fillRestaurantSettings();
+      showDashboardPage("myRestaurantsPage");
+
     } catch (error) {
       showMessage("restaurantMessage", error.message);
+      console.error("Restaurant creation error:", error);
     } finally {
       button.disabled = false;
       button.textContent = "Create Restaurant";
     }
   });
 
+  // LOAD RESTAURANTS OWNED BY CURRENT USER
   async function loadMyRestaurants() {
     if (!currentUser) return;
 
-    const { data, error } = await supabase
-      .from("restaurants")
-      .select("id,name,description,address,is_published,slug")
-      .eq("owner_id", currentUser.id)
-      .order("created_at", { ascending: false });
+    $("myRestaurants").innerHTML =
+      '<div class="loading">Loading your restaurants...</div>';
 
-    if (error) {
+    $("overviewRestaurants").innerHTML =
+      '<div class="loading">Loading your restaurants...</div>';
+
+    try {
+      const user = await getAuthenticatedUser();
+
+      const { data, error } = await supabase
+        .from("restaurants")
+        .select("id,name,description,address,phone,currency,language,is_published,slug,owner_id")
+        .eq("owner_id", user.id)
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      const list = data || [];
+      restaurants = list;
+
+      $("restaurantCount").textContent = list.length;
+
+      if (!list.length) {
+        const empty = "You haven't registered a restaurant yet.";
+        $("myRestaurants").textContent = empty;
+        $("overviewRestaurants").textContent = empty;
+        return;
+      }
+
+      const html = list.map(r => `
+        <div class="restaurant-row">
+          <strong>${safeText(r.name)}</strong>
+          <p class="muted" style="font-size:13px;margin:7px 0">
+            ${safeText(r.address || "No address added")}
+          </p>
+          <span class="status ${r.is_published ? "" : "private"}">
+            ${r.is_published ? "Published" : "Private / Unpublished"}
+          </span>
+        </div>
+      `).join("");
+
+      $("myRestaurants").innerHTML = html;
+      $("overviewRestaurants").innerHTML = html;
+
+    } catch (error) {
       $("myRestaurants").textContent = error.message;
-      return;
+      $("overviewRestaurants").textContent = error.message;
+      console.error("My restaurants error:", error);
     }
-
-    if (!data.length) {
-      $("myRestaurants").textContent =
-        "You haven't registered a restaurant yet.";
-      return;
-    }
-
-    $("myRestaurants").innerHTML = data.map(r => `
-      <div style="padding:14px 0;border-bottom:1px solid var(--border)">
-        <strong>${safeText(r.name)}</strong>
-        <p class="muted" style="font-size:13px">
-          ${safeText(r.address || "No address")}
-        </p>
-        <span class="status">
-          ${r.is_published ? "Published" : "Private / Unpublished"}
-        </span>
-      </div>
-    `).join("");
   }
 
-  async function updateInterface() {
-    if (currentUser) {
-      $("loginNav").textContent = "My Dashboard";
-      $("registerNav").classList.add("hidden");
-      $("userEmail").textContent = currentUser.email || "";
-      showSection("dashboardSection");
+  // RESTAURANT SETTINGS
+  async function fillRestaurantSettings() {
+    if (!currentUser) return;
+
+    const select = $("settingsRestaurant");
+
+    select.innerHTML = '<option value="">Select a restaurant</option>';
+
+    restaurants.forEach(r => {
+      const option = document.createElement("option");
+      option.value = r.id;
+      option.textContent = r.name;
+      select.appendChild(option);
+    });
+
+    $("restaurantSettingsFields").classList.add("hidden");
+  }
+
+  $("settingsRestaurant").addEventListener("change", () => {
+    clearMessage("restaurantSettingsMessage");
+
+    const id = $("settingsRestaurant").value;
+
+    selectedRestaurant = restaurants.find(r => r.id === id) || null;
+
+    if (!selectedRestaurant) {
+      $("restaurantSettingsFields").classList.add("hidden");
+      return;
+    }
+
+    $("restaurantSettingsFields").classList.remove("hidden");
+
+    $("editRestaurantName").value = selectedRestaurant.name || "";
+    $("editRestaurantDescription").value =
+      selectedRestaurant.description || "";
+    $("editRestaurantPhone").value = selectedRestaurant.phone || "";
+    $("editRestaurantAddress").value = selectedRestaurant.address || "";
+    $("editRestaurantCurrency").value =
+      selectedRestaurant.currency || "SSP";
+    $("editRestaurantLanguage").value =
+      selectedRestaurant.language || "en";
+  });
+
+  $("saveRestaurantSettingsBtn").addEventListener("click", async () => {
+    clearMessage("restaurantSettingsMessage");
+
+    const button = $("saveRestaurantSettingsBtn");
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+      const user = await getAuthenticatedUser();
+
+      if (!selectedRestaurant) {
+        throw new Error("Select a restaurant first.");
+      }
+
+      const updates = {
+        name: $("editRestaurantName").value.trim(),
+        description: $("editRestaurantDescription").value.trim(),
+        phone: $("editRestaurantPhone").value.trim(),
+        address: $("editRestaurantAddress").value.trim(),
+        currency: $("editRestaurantCurrency").value,
+        language: $("editRestaurantLanguage").value
+      };
+
+      if (updates.name.length < 2) {
+        throw new Error("Enter a valid restaurant name.");
+      }
+
+      const { data, error } = await supabase
+        .from("restaurants")
+        .update(updates)
+        .eq("id", selectedRestaurant.id)
+        .eq("owner_id", user.id)
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      showMessage(
+        "restaurantSettingsMessage",
+        "Restaurant settings saved successfully.",
+        "success"
+      );
+
       await loadMyRestaurants();
-    } else {
-      $("loginNav").textContent = "Login";
-      $("registerNav").classList.remove("hidden");
-      showSection(null);
+      await loadRestaurants();
+      await fillRestaurantSettings();
+
+      $("settingsRestaurant").value = data.id;
+      selectedRestaurant = data;
+
+      $("restaurantSettingsFields").classList.remove("hidden");
+
+      $("editRestaurantName").value = data.name || "";
+      $("editRestaurantDescription").value = data.description || "";
+      $("editRestaurantPhone").value = data.phone || "";
+      $("editRestaurantAddress").value = data.address || "";
+      $("editRestaurantCurrency").value = data.currency || "SSP";
+      $("editRestaurantLanguage").value = data.language || "en";
+
+    } catch (error) {
+      showMessage("restaurantSettingsMessage", error.message);
+      console.error("Restaurant settings error:", error);
+    } finally {
+      button.disabled = false;
+      button.textContent = "Save Restaurant Changes";
+    }
+  });
+
+  // UPDATE INTERFACE
+  async function updateInterface() {
+    if (loadingInterface) return;
+    loadingInterface = true;
+
+    try {
+      if (currentUser) {
+        $("loginNav").textContent = "My Dashboard";
+        $("registerNav").classList.add("hidden");
+        $("userEmail").textContent = currentUser.email || "";
+        $("settingsEmail").value = currentUser.email || "";
+
+        showSection("dashboardSection");
+        showDashboardPage("overviewPage");
+
+        loadPreferences();
+
+        await loadMyRestaurants();
+        await fillRestaurantSettings();
+
+      } else {
+        $("loginNav").textContent = "Login";
+        $("registerNav").classList.remove("hidden");
+        showSection(null);
+      }
+    } finally {
+      loadingInterface = false;
     }
   }
 
   // SIGN OUT
   $("logoutBtn").addEventListener("click", async () => {
-    const { error } = await supabase.auth.signOut();
+    const button = $("logoutBtn");
+    button.disabled = true;
+    button.textContent = "Signing out...";
 
-    if (error) {
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+
+      currentUser = null;
+      restaurants = [];
+      selectedRestaurant = null;
+
+      $("otpArea").classList.add("hidden");
+      $("authCode").value = "";
+
+      await updateInterface();
+
+    } catch (error) {
       alert(error.message);
-      return;
+    } finally {
+      button.disabled = false;
+      button.textContent = "Sign Out";
     }
-
-    currentUser = null;
-    $("otpArea").classList.add("hidden");
-    $("authCode").value = "";
-    await updateInterface();
   });
 
-  // RESTORE EXISTING SESSION
+  // RESTORE AUTHENTICATION SESSION
   supabase.auth.onAuthStateChange((_event, session) => {
     currentUser = session?.user || null;
 
-    if (currentUser) {
+    // Avoid doing Supabase network work inside the auth callback itself.
+    setTimeout(() => {
       updateInterface();
-    }
+    }, 0);
   });
 
   // INITIAL STARTUP
   async function startApp() {
-    const { data, error } = await supabase.auth.getSession();
+    loadPreferences();
 
-    if (error) console.error(error);
+    try {
+      const { data, error } = await supabase.auth.getSession();
 
-    currentUser = data.session?.user || null;
+      if (error) throw error;
 
-    await updateInterface();
-    await loadRestaurants();
+      currentUser = data.session?.user || null;
+
+      await updateInterface();
+      await loadRestaurants();
+
+    } catch (error) {
+      console.error("Startup error:", error);
+      await loadRestaurants();
+    }
   }
 
   $("exploreBtn").addEventListener("click", () => {
