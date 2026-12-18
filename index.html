@@ -1,549 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f07818">
-  <meta name="description" content="DineLink — Every Restaurant. One Platform.">
-  <title>DineLink — Every Restaurant. One Platform.</title>
-  <style>
-    :root {
-      --orange:#f07818; --orange-dark:#b94b0b; --orange-soft:#fff1e5;
-      --red:#c51f36; --red-dark:#941329; --gold:#e6bd62;
-      --cream:#fffaf5; --white:#fff; --text:#29252a; --muted:#777078;
-      --border:#eee5df; --success:#16834d; --danger:#b42332;
-      --shadow:0 12px 34px rgba(91,45,17,.08);
-    }
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:var(--cream);color:var(--text)}
-    button,input,textarea,select{font:inherit}
-    button{cursor:pointer}
-    button:disabled{opacity:.55;cursor:not-allowed}
-    .topbar{background:linear-gradient(110deg,#c85b0c,var(--orange));color:#fff;padding:14px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;position:sticky;top:0;z-index:100;box-shadow:0 5px 22px #7c300b30}
-    .brand{font-size:27px;font-weight:900;letter-spacing:-1.4px}
-    .brand span{color:#ffe2a0}
-    .tagline{font-size:10px;letter-spacing:1.2px;color:#fff0df;margin-top:4px}
-    .nav-actions{display:flex;align-items:center;gap:9px}
-    .btn{border:0;border-radius:11px;padding:12px 17px;font-weight:800;transition:transform .18s,box-shadow .18s}
-    .btn:hover{transform:translateY(-1px);box-shadow:0 6px 15px #00000012}
-    .btn-red{background:var(--red);color:#fff}
-    .btn-red:hover{background:var(--red-dark)}
-    .btn-gold{background:var(--gold);color:#38270b}
-    .btn-outline{border:1px solid #ffffff90;background:transparent;color:#fff}
-    .btn-light{background:#fff0f1;color:var(--red)}
-    .btn-dark{background:#30252a;color:#fff}
-    .btn-small{padding:8px 12px;font-size:12px}
-    .hero{background:radial-gradient(circle at 85% 20%,#ffd08b50,transparent 30%),linear-gradient(125deg,#9f3c08,#ef7919 62%,#ff9a3d);color:#fff;text-align:center;padding:78px 7% 86px}
-    .hero-label{display:inline-block;color:#ffe2a0;border:1px solid #ffe2a080;border-radius:30px;padding:8px 15px;font-size:11px;letter-spacing:1.5px;margin-bottom:22px}
-    .hero h1{font-size:clamp(36px,6vw,62px);max-width:850px;margin: auto auto 18px;line-height:1.08;letter-spacing:-2px}
-    .hero h1 span{color:#ffe2a0}
-    .hero p{max-width:650px;margin:0 auto 30px;color:#fff3e9;line-height:1.8;font-size:16px}
-    .hero-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
-    .section{padding:46px 6%;max-width:1280px;margin:auto}
-    .section-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:24px}
-    h2{margin:0 0 8px} h3{margin-top:0}
-    .muted{color:var(--muted)}
-    .search{width:100%;max-width:390px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;outline:none;background:#fff}
-    .search:focus,.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #f0781817}
-    .restaurant-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:20px}
-    .restaurant-card{background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:.2s}
-    .restaurant-card:hover{transform:translateY(-3px)}
-    .restaurant-cover{height:155px;background:linear-gradient(130deg,#ffe7d2,#f5d7bd);display:flex;justify-content:center;align-items:center;font-size:50px;overflow:hidden}
-    .restaurant-cover img{width:100%;height:100%;object-fit:cover}
-    .restaurant-info{padding:18px}.restaurant-info h3{margin:0 0 8px}
-    .restaurant-info p{font-size:13px;line-height:1.6;color:var(--muted)}
-    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px}
-    .feature{background:#fff;border:1px solid var(--border);padding:24px;border-radius:17px;box-shadow:0 5px 20px #00000005}
-    .feature-icon{font-size:31px}.feature h3{margin:13px 0 8px}
-    .feature p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:0}
-    .panel{background:#fff;padding:25px;border-radius:18px;border:1px solid var(--border);margin-bottom:20px;box-shadow:var(--shadow)}
-    .hidden{display:none!important}
-    .form-group{margin-bottom:17px}
-    .form-group label{display:block;margin-bottom:8px;font-weight:800;font-size:13px}
-    .form-group input,.form-group textarea,.form-group select{width:100%;padding:14px;border:1px solid var(--border);border-radius:11px;outline:none;background:#fff;color:var(--text)}
-    .form-group textarea{min-height:95px;resize:vertical}
-    .message{padding:13px;border-radius:11px;font-size:13px;margin:13px 0;display:none;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
-    .message.error{display:block;color:#8b2424;background:#fff0f0;border:1px solid #f5d4d4}
-    .message.success{display:block;color:#155d37;background:#eaf7ed;border:1px solid #ccebd4}
-    .dashboard-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-    .status{font-size:11px;padding:8px 12px;border-radius:30px;background:#eaf7ed;color:#17663a;font-weight:800}
-    .status.private{background:#fff2df;color:#98601b}
-    .status.offline{background:#fff0f0;color:#a21e2d}
-    .dashboard-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 15px;margin-bottom:18px}
-    .dash-tab{white-space:nowrap;border:1px solid var(--border);border-radius:11px;background:#fff;color:#61575b;padding:11px 15px;font-weight:800}
-    .dash-tab.active{background:var(--red);color:#fff;border-color:var(--red)}
-    .dashboard-page{display:none}
-    .dashboard-page.active{display:block;animation:fadeIn .2s ease}
-    @keyframes fadeIn{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
-    .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;margin:20px 0}
-    .stat-card{background:#fffaf6;border:1px solid var(--border);border-radius:14px;padding:17px}
-    .stat-card strong{display:block;font-size:24px;margin-top:8px;color:var(--red)}
-    .stat-card span{font-size:12px;color:var(--muted)}
-    .restaurant-row{padding:16px 0;border-bottom:1px solid var(--border)}
-    .restaurant-row:last-child{border-bottom:0}
-    .settings-note{background:#fff7e8;color:#76551b;border-radius:11px;padding:13px;font-size:12px;line-height:1.6;margin:15px 0}
-    .loading{color:var(--muted);padding:25px 0}
-    .divider{border:0;border-top:1px solid var(--border);margin:22px 0}
-    .quick-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-    .tip-card{background:linear-gradient(120deg,#fff5e9,#fff);border:1px solid #f5dfc8;border-radius:14px;padding:17px;margin-top:15px}
-    .small-note{font-size:12px;color:var(--muted);line-height:1.6}
-    footer{background:#32170f;color:#fff;padding:35px 6%;text-align:center;font-size:13px;margin-top:30px}
-    footer .brand{font-size:25px} footer span{color:#ffe2a0}.footer-muted{color:#d8c6bd}
-    @media(max-width:600px){
-      .topbar{padding:13px 4%}.brand{font-size:23px}.tagline{font-size:8px;letter-spacing:.8px}
-      .nav-actions{gap:6px}.nav-actions .btn{padding:10px 11px;font-size:11px}
-      .hero{padding:60px 6%}.hero h1{letter-spacing:-1px}.section{padding:34px 5%}.panel{padding:19px}
-      .dashboard-nav{margin-right:-5px}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ed790b">
+<meta name="description" content="DineLink — Every Restaurant. One Platform.">
+<title>DineLink — Every Restaurant. One Platform.</title>
+<style>
+:root{--orange:#ed790b;--orange2:#ff9b28;--red:#b5122b;--red-dark:#870d21;--gold:#f1c76b;--cream:#fff9f2;--white:#fff;--text:#292329;--muted:#81777c;--border:#eee5e2;--green:#16834d;--shadow:0 12px 35px #4110190d}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:var(--cream);color:var(--text)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
+.topbar{background:linear-gradient(110deg,#d96305,var(--orange),#f58d17);color:#fff;padding:15px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;position:sticky;top:0;z-index:100;box-shadow:0 5px 22px #7d350c30}
+.brand{font-size:27px;font-weight:900;letter-spacing:-1.4px}.brand span,footer span{color:var(--gold)}.tagline{font-size:10px;letter-spacing:1.2px;color:#fff0df;margin-top:4px}
+.nav-actions{display:flex;align-items:center;gap:9px}.btn{border:0;border-radius:11px;padding:12px 17px;font-weight:750;transition:.2s}.btn:hover{transform:translateY(-1px)}.btn-red{background:var(--red);color:#fff}.btn-gold{background:var(--gold);color:#38250b}.btn-outline{border:1px solid #ffffff90;background:transparent;color:#fff}.btn-light{background:#fff0f1;color:var(--red)}.btn-dark{background:#30252a;color:#fff}.btn-small{padding:8px 12px;font-size:12px}
+.hero{background:radial-gradient(circle at 85% 20%,#ffb04455,transparent 30%),linear-gradient(125deg,#a94905,#ed790b 60%,#ff9a22);color:#fff;text-align:center;padding:82px 7% 90px}.hero-label{display:inline-block;color:var(--gold);border:1px solid #f1c76b80;border-radius:30px;padding:8px 15px;font-size:11px;letter-spacing:1.5px;margin-bottom:22px}.hero h1{font-size:clamp(36px,6vw,62px);max-width:850px;margin: auto auto 18px;line-height:1.08;letter-spacing:-2px}.hero h1 span{color:var(--gold)}.hero p{max-width:650px;margin:0 auto 30px;color:#fff2e5;line-height:1.8;font-size:16px}.hero-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.section{padding:48px 6%;max-width:1280px;margin:auto}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:24px}h2{margin:0 0 8px}h3{margin-top:0}.muted{color:var(--muted)}.search{width:100%;max-width:390px;padding:14px 16px;border:1px solid var(--border);border-radius:11px;outline:none;background:#fff}
+.search:focus,.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ed790b18}
+.restaurant-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:20px}.restaurant-card{background:#fff;border:1px solid var(--border);border-radius:17px;overflow:hidden;box-shadow:var(--shadow);transition:.2s}.restaurant-card:hover{transform:translateY(-3px)}.restaurant-cover{height:155px;background:linear-gradient(130deg,#ffe5cb,#f3d6bd);display:flex;justify-content:center;align-items:center;font-size:50px;overflow:hidden}.restaurant-cover img{width:100%;height:100%;object-fit:cover}.restaurant-info{padding:18px}.restaurant-info h3{margin:0 0 8px}.restaurant-info p{font-size:13px;line-height:1.6;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px}.feature{background:#fff;border:1px solid var(--border);padding:25px;border-radius:16px;box-shadow:0 5px 20px #00000005}.feature-icon{font-size:31px}.feature h3{margin:13px 0 8px}.feature p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:0}
+.panel{background:#fff;padding:25px;border-radius:17px;border:1px solid var(--border);margin-bottom:20px;box-shadow:var(--shadow)}.hidden{display:none!important}.form-group{margin-bottom:17px}.form-group label{display:block;margin-bottom:8px;font-weight:750;font-size:13px}.form-group input,.form-group textarea,.form-group select{width:100%;padding:14px;border:1px solid var(--border);border-radius:10px;outline:none;background:#fff;color:var(--text)}.form-group textarea{min-height:95px;resize:vertical}
+.message{padding:13px;border-radius:10px;font-size:13px;margin:13px 0;display:none;line-height:1.6;overflow-wrap:anywhere}.message.error{display:block;color:#8b2424;background:#fff0f0}.message.success{display:block;color:#155d37;background:#eaf7ed}.dashboard-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.status{font-size:11px;padding:8px 12px;border-radius:30px;background:#eaf7ed;color:#17663a;font-weight:750}.status.private{background:#fff2df;color:#98601b}.status.offline{background:#fff0df;color:#99500b}
+.dashboard-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 15px;margin-bottom:18px}.dash-tab{white-space:nowrap;border:1px solid var(--border);border-radius:10px;background:#fff;color:#61575b;padding:11px 15px;font-weight:700}.dash-tab.active{background:var(--red);color:#fff;border-color:var(--red)}.dashboard-page{display:none}.dashboard-page.active{display:block}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;margin:20px 0}.stat-card{background:#fffaf7;border:1px solid var(--border);border-radius:13px;padding:17px}.stat-card strong{display:block;font-size:24px;margin-top:8px;color:var(--red)}.stat-card span{font-size:12px;color:var(--muted)}.restaurant-row{padding:16px 0;border-bottom:1px solid var(--border)}.restaurant-row:last-child{border-bottom:0}
+.settings-note{background:#fff7e8;color:#76551b;border-radius:10px;padding:13px;font-size:12px;line-height:1.6;margin:15px 0}.loading{color:var(--muted);padding:25px 0}.divider{border:0;border-top:1px solid var(--border);margin:22px 0}
+.notification-wrap{position:relative}.notification-btn{border:1px solid #ffffff75;background:#ffffff18;color:#fff;border-radius:11px;padding:10px 12px;font-weight:800}.notification-count{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:#fff;border-radius:20px;min-width:19px;height:19px;font-size:11px;margin-left:4px}.notification-panel{position:absolute;right:0;top:48px;width:min(340px,88vw);max-height:390px;overflow:auto;background:#fff;color:var(--text);border:1px solid var(--border);border-radius:14px;padding:15px;box-shadow:0 15px 40px #0002;z-index:300}.notification-item{padding:11px 2px;border-bottom:1px solid var(--border);font-size:13px;line-height:1.5}.notification-item:last-child{border:0}.notification-item small{display:block;color:var(--muted);margin-top:4px}.notification-empty{color:var(--muted);font-size:13px;padding:18px 0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#2b2024;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 8px 25px #0003;z-index:500;max-width:90%;font-size:13px}
+footer{background:#2b1018;color:#fff;padding:35px 6%;text-align:center;font-size:13px;margin-top:30px}footer .brand{font-size:25px}.footer-muted{color:#cbbdc1}
+@media(max-width:600px){.topbar{padding:13px 4%}.brand{font-size:23px}.tagline{font-size:8px;letter-spacing:.8px}.nav-actions{gap:6px}.nav-actions .btn{padding:10px 11px;font-size:11px}.hero{padding:62px 6%}.hero h1{letter-spacing:-1px}.section{padding:35px 5%}.panel{padding:19px}.dashboard-nav{margin-right:-5px}}
+</style>
 </head>
 <body>
 <header class="topbar">
-  <div>
-    <div class="brand">Dine<span>Link</span></div>
-    <div class="tagline">EVERY RESTAURANT. ONE PLATFORM.</div>
+ <div><div class="brand">Dine<span>Link</span></div><div class="tagline">EVERY RESTAURANT. ONE PLATFORM.</div></div>
+ <div class="nav-actions">
+  <div class="notification-wrap hidden" id="notificationWrap">
+   <button class="notification-btn" id="notificationBtn" aria-label="Notifications">🔔 <span class="notification-count" id="notificationCount">0</span></button>
+   <div class="notification-panel hidden" id="notificationPanel">
+    <div class="dashboard-header"><strong>Notifications</strong><button class="btn btn-light btn-small" id="clearNotificationsBtn">Clear</button></div>
+    <div id="notificationList"></div>
+   </div>
   </div>
-  <div class="nav-actions">
-    <button class="btn btn-outline" id="loginNav">Login</button>
-    <button class="btn btn-red" id="registerNav">Get Started</button>
-  </div>
+  <button class="btn btn-outline" id="loginNav">Login</button>
+  <button class="btn btn-red" id="registerNav">Get Started</button>
+ </div>
 </header>
-
 <main>
-  <section class="hero" id="home">
-    <div class="hero-label">THE RESTAURANT PLATFORM</div>
-    <h1>Discover Restaurants.<br><span>Connect Through Food.</span></h1>
-    <p>Every restaurant deserves its own digital home. Discover menus, scan QR codes, explore restaurants and order directly through DineLink.</p>
-    <div class="hero-buttons">
-      <button class="btn btn-red" id="exploreBtn">Explore Restaurants</button>
-      <button class="btn btn-outline" id="heroRegister">Register Your Restaurant</button>
-    </div>
-  </section>
-
-  <section class="section" id="restaurants">
-    <div class="section-heading">
-      <div><h2>Discover Restaurants</h2><div class="muted">Explore restaurants registered on DineLink.</div></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <input class="search" id="searchInput" placeholder="Search restaurants...">
-        <button class="btn btn-red" id="refreshRestaurantsBtn">Refresh</button>
-      </div>
-    </div>
-    <div id="restaurantList" class="restaurant-grid"><div class="loading">Loading restaurants...</div></div>
-  </section>
-
-  <section class="section">
-    <h2>One Platform. Many Possibilities.</h2>
-    <p class="muted">Tools for restaurants and their customers.</p>
-    <div class="features">
-      <div class="feature"><div class="feature-icon">📱</div><h3>QR Menus</h3><p>Customers can scan a restaurant QR code using their phone camera to open its digital menu.</p></div>
-      <div class="feature"><div class="feature-icon">🍽️</div><h3>Restaurant Pages</h3><p>Restaurants can showcase their identity, photos, menus, prices and announcements.</p></div>
-      <div class="feature"><div class="feature-icon">📊</div><h3>Management</h3><p>Restaurant owners can manage their restaurant and team from one dashboard.</p></div>
-      <div class="feature"><div class="feature-icon">📴</div><h3>Offline Awareness</h3><p>DineLink shows your connection status. Full offline order syncing is a future implementation, not yet enabled.</p></div>
-    </div>
-  </section>
-
-  <section class="section hidden" id="authSection">
-    <div class="panel" style="max-width:490px;margin:auto">
-      <h2 id="authTitle">Sign in to DineLink</h2>
-      <p class="muted">Use your email address to receive a sign-in code.</p>
-      <div class="form-group"><label>Email address</label><input type="email" id="authEmail" placeholder="you@example.com" autocomplete="email"></div>
-      <button class="btn btn-red" id="sendCodeBtn" style="width:100%">Send verification code</button>
-      <div id="otpArea" class="hidden">
-        <div class="form-group" style="margin-top:18px"><label>Verification code</label><input id="authCode" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter email code"></div>
-        <button class="btn btn-red" id="verifyCodeBtn" style="width:100%">Verify and sign in</button>
-      </div>
-      <div id="authMessage" class="message"></div>
-      <p class="small-note">Your account is secured by Supabase authentication.</p>
-    </div>
-  </section>
-
-  <section class="section hidden" id="dashboardSection">
-    <div class="panel">
-      <div class="dashboard-header">
-        <div><h2>Welcome to DineLink</h2><p class="muted" id="userEmail"></p></div>
-        <span class="status" id="connectionStatus">Checking connection...</span>
-      </div>
-      <div class="stat-grid">
-        <div class="stat-card"><span>Your restaurants</span><strong id="restaurantCount">0</strong></div>
-        <div class="stat-card"><span>Account</span><strong style="font-size:17px">Active</strong></div>
-        <div class="stat-card"><span>Platform</span><strong style="font-size:17px">DineLink</strong></div>
-      </div>
-    </div>
-
-    <div class="dashboard-nav">
-      <button class="dash-tab active" data-page="overviewPage">Overview</button>
-      <button class="dash-tab" data-page="registerPage">Add Restaurant</button>
-      <button class="dash-tab" data-page="myRestaurantsPage">My Restaurants</button>
-      <button class="dash-tab" data-page="settingsPage">Settings</button>
-    </div>
-
-    <div class="dashboard-page active" id="overviewPage">
-      <div class="panel">
-        <h3>Dashboard Overview</h3>
-        <p class="muted">Manage your restaurants and account from this dashboard.</p>
-        <div class="quick-actions">
-          <button class="btn btn-red" id="overviewAddBtn">+ Register a Restaurant</button>
-          <button class="btn btn-light" id="overviewSettingsBtn">Open Settings</button>
-          <button class="btn btn-light" id="overviewRefreshBtn">Refresh Data</button>
-        </div>
-        <div class="tip-card"><strong>💡 DineLink tip</strong><p class="small-note">Complete your restaurant details and keep your contact information up to date so customers can find you.</p></div>
-      </div>
-      <div class="panel"><h3>Recent Restaurants</h3><div id="overviewRestaurants" class="loading">Loading your restaurants...</div></div>
-    </div>
-
-    <div class="dashboard-page" id="registerPage">
-      <div class="panel">
-        <h3>Register Your Restaurant</h3><p class="muted">Create your restaurant's DineLink page.</p>
-        <div class="form-group"><label>Restaurant name</label><input id="restaurantName" placeholder="Example: Juba Food House"></div>
-        <div class="form-group"><label>Restaurant description</label><textarea id="restaurantDescription" placeholder="Tell customers about your restaurant"></textarea></div>
-        <div class="form-group"><label>Restaurant phone</label><input id="restaurantPhone" type="tel" placeholder="+211..."></div>
-        <div class="form-group"><label>Restaurant address</label><input id="restaurantAddress" placeholder="Example: Juba, South Sudan"></div>
-        <div class="form-group"><label>Default currency</label><select id="restaurantCurrency"><option value="SSP">SSP — South Sudanese Pound</option><option value="USD">USD — US Dollar</option><option value="KES">KES — Kenyan Shilling</option><option value="UGX">UGX — Ugandan Shilling</option></select></div>
-        <button class="btn btn-red" id="createRestaurantBtn">Create Restaurant</button>
-        <div id="restaurantMessage" class="message"></div>
-      </div>
-    </div>
-
-    <div class="dashboard-page" id="myRestaurantsPage">
-      <div class="panel">
-        <div class="dashboard-header"><div><h3>Your Restaurants</h3><p class="muted">Restaurants registered under your account.</p></div><button class="btn btn-red btn-small" id="myAddBtn">+ Add</button></div>
-        <div id="myRestaurants" class="loading">Loading your restaurants...</div>
-      </div>
-    </div>
-
-    <!-- SETTINGS IS A SEPARATE TAB. AFTER SAVING, THE APP RETURNS TO OVERVIEW. -->
-    <div class="dashboard-page" id="settingsPage">
-      <div class="panel">
-        <h3>Account Settings</h3><p class="muted">Manage your DineLink preferences.</p>
-        <div class="form-group"><label>Account email</label><input id="settingsEmail" disabled></div>
-        <div class="form-group"><label>Interface language</label><select id="settingsLanguage"><option value="en">English</option><option value="ar">العربية — Arabic</option><option value="sw">Kiswahili</option></select></div>
-        <div class="form-group"><label>Preferred currency</label><select id="settingsCurrency"><option value="SSP">SSP</option><option value="USD">USD</option><option value="KES">KES</option><option value="UGX">UGX</option></select></div>
-        <button class="btn btn-red" id="savePreferencesBtn">Save Preferences</button>
-        <div id="preferencesMessage" class="message"></div>
-        <hr class="divider">
-        <h3>Restaurant Settings</h3><p class="muted">Choose a restaurant to edit its details.</p>
-        <div class="form-group"><label>Select restaurant</label><select id="settingsRestaurant"><option value="">No restaurant selected</option></select></div>
-        <div id="restaurantSettingsFields" class="hidden">
-          <div class="form-group"><label>Restaurant name</label><input id="editRestaurantName"></div>
-          <div class="form-group"><label>Description</label><textarea id="editRestaurantDescription"></textarea></div>
-          <div class="form-group"><label>Phone</label><input id="editRestaurantPhone"></div>
-          <div class="form-group"><label>Address</label><input id="editRestaurantAddress"></div>
-          <div class="form-group"><label>Restaurant currency</label><select id="editRestaurantCurrency"><option value="SSP">SSP</option><option value="USD">USD</option><option value="KES">KES</option><option value="UGX">UGX</option></select></div>
-          <div class="form-group"><label>Restaurant language</label><select id="editRestaurantLanguage"><option value="en">English</option><option value="ar">Arabic</option><option value="sw">Kiswahili</option></select></div>
-          <button class="btn btn-red" id="saveRestaurantSettingsBtn">Save Restaurant Changes</button>
-          <div id="restaurantSettingsMessage" class="message"></div>
-        </div>
-        <div class="settings-note">Your preferences are saved on this device. Restaurant changes are saved to Supabase. When you save, Settings closes and the dashboard returns to Overview.</div>
-        <button class="btn btn-light" id="closeSettingsBtn">Close Settings</button>
-      </div>
-      <div class="panel"><h3>Account Security</h3><p class="muted">Sign out of your DineLink account on this device.</p><button class="btn btn-red" id="logoutBtn">Sign Out</button></div>
-      <div class="panel"><h3>About DineLink</h3><p class="muted">Every Restaurant. One Platform.</p><p class="muted" style="font-size:12px">Version 2.1.0</p></div>
-    </div>
-  </section>
+<section class="hero" id="home">
+ <div class="hero-label">THE RESTAURANT PLATFORM</div>
+ <h1>Discover Restaurants.<br><span>Connect Through Food.</span></h1>
+ <p>Every restaurant deserves its own digital home. Discover menus, scan QR codes, explore restaurants and order directly through DineLink.</p>
+ <div class="hero-buttons"><button class="btn btn-red" id="exploreBtn">Explore Restaurants</button><button class="btn btn-outline" id="heroRegister">Register Your Restaurant</button></div>
+</section>
+<section class="section" id="restaurants">
+ <div class="section-heading"><div><h2>Discover Restaurants</h2><div class="muted">Explore restaurants registered on DineLink.</div></div><input class="search" id="searchInput" placeholder="Search restaurants..."></div>
+ <div id="restaurantList" class="restaurant-grid"><div class="loading">Loading restaurants...</div></div>
+</section>
+<section class="section">
+ <h2>One Platform. Many Possibilities.</h2><p class="muted">Tools for restaurants and their customers.</p>
+ <div class="features">
+  <div class="feature"><div class="feature-icon">📱</div><h3>QR Menus</h3><p>Customers scan a restaurant QR code using their phone camera to open its digital menu.</p></div>
+  <div class="feature"><div class="feature-icon">🍽️</div><h3>Restaurant Pages</h3><p>Restaurants can showcase their identity, photos, menus, prices and announcements.</p></div>
+  <div class="feature"><div class="feature-icon">📊</div><h3>Management</h3><p>Restaurant owners can manage their restaurant and team from one dashboard.</p></div>
+  <div class="feature"><div class="feature-icon">📴</div><h3>Offline Ready</h3><p>Cached information and locally saved preferences are available when supported; server actions need internet.</p></div>
+ </div>
+</section>
+<section class="section hidden" id="authSection">
+ <div class="panel" style="max-width:490px;margin:auto">
+  <h2>Sign in to DineLink</h2><p class="muted">Use your email address to receive a sign-in code.</p>
+  <div class="form-group"><label>Email address</label><input type="email" id="authEmail" placeholder="you@example.com" autocomplete="email"></div>
+  <button class="btn btn-red" id="sendCodeBtn" style="width:100%">Send verification code</button>
+  <div id="otpArea" class="hidden"><div class="form-group" style="margin-top:18px"><label>Verification code</label><input id="authCode" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter email code"></div><button class="btn btn-red" id="verifyCodeBtn" style="width:100%">Verify and sign in</button></div>
+  <div id="authMessage" class="message"></div><p class="muted" style="font-size:12px">Your account is secured by Supabase authentication.</p>
+ </div>
+</section>
+<section class="section hidden" id="dashboardSection">
+ <div class="panel"><div class="dashboard-header"><div><h2>Welcome to DineLink</h2><p class="muted" id="userEmail"></p></div><span class="status" id="connectionStatus">Connected</span></div>
+  <div class="stat-grid"><div class="stat-card"><span>Your restaurants</span><strong id="restaurantCount">0</strong></div><div class="stat-card"><span>Account</span><strong style="font-size:17px">Active</strong></div><div class="stat-card"><span>Platform</span><strong style="font-size:17px">DineLink</strong></div></div>
+ </div>
+ <div class="dashboard-nav">
+  <button class="dash-tab active" data-page="overviewPage">Overview</button><button class="dash-tab" data-page="registerPage">Add Restaurant</button><button class="dash-tab" data-page="myRestaurantsPage">My Restaurants</button><button class="dash-tab" data-page="settingsPage">Settings</button>
+ </div>
+ <div class="dashboard-page active" id="overviewPage">
+  <div class="panel"><h3>Dashboard Overview</h3><p class="muted">Manage your restaurants and account from this dashboard.</p><button class="btn btn-red" id="overviewAddBtn">+ Register a Restaurant</button> <button class="btn btn-light" id="overviewSettingsBtn">Open Settings</button> <button class="btn btn-light" id="refreshBtn">Refresh</button></div>
+  <div class="panel"><h3>Recent Restaurants</h3><div id="overviewRestaurants" class="loading">Loading your restaurants...</div></div>
+ </div>
+ <div class="dashboard-page" id="registerPage">
+  <div class="panel"><h3>Register Your Restaurant</h3><p class="muted">Create your restaurant's public DineLink page.</p>
+   <div class="form-group"><label>Restaurant name</label><input id="restaurantName" placeholder="Example: Juba Food House"></div>
+   <div class="form-group"><label>Restaurant description</label><textarea id="restaurantDescription" placeholder="Tell customers about your restaurant"></textarea></div>
+   <div class="form-group"><label>Restaurant phone</label><input id="restaurantPhone" type="tel" placeholder="+211..."></div>
+   <div class="form-group"><label>Restaurant address</label><input id="restaurantAddress" placeholder="Example: Juba, South Sudan"></div>
+   <div class="form-group"><label>Default currency</label><select id="restaurantCurrency"><option value="SSP">SSP — South Sudanese Pound</option><option value="USD">USD — US Dollar</option><option value="KES">KES — Kenyan Shilling</option><option value="UGX">UGX — Ugandan Shilling</option></select></div>
+   <button class="btn btn-red" id="createRestaurantBtn">Create Restaurant</button><div id="restaurantMessage" class="message"></div>
+  </div>
+ </div>
+ <div class="dashboard-page" id="myRestaurantsPage">
+  <div class="panel"><div class="dashboard-header"><div><h3>Your Restaurants</h3><p class="muted">Restaurants registered under your account.</p></div><button class="btn btn-red btn-small" id="myAddBtn">+ Add</button></div><div id="myRestaurants" class="loading">Loading your restaurants...</div></div>
+ </div>
+ <div class="dashboard-page" id="settingsPage">
+  <div class="panel"><h3>Account Settings</h3><p class="muted">Manage your DineLink preferences.</p>
+   <div class="form-group"><label>Account email</label><input id="settingsEmail" disabled></div>
+   <div class="form-group"><label>Interface language</label><select id="settingsLanguage"><option value="en">English</option><option value="ar">العربية — Arabic</option><option value="sw">Kiswahili</option></select></div>
+   <div class="form-group"><label>Preferred currency</label><select id="settingsCurrency"><option value="SSP">SSP</option><option value="USD">USD</option><option value="KES">KES</option><option value="UGX">UGX</option></select></div>
+   <button class="btn btn-red" id="savePreferencesBtn">Save Preferences</button><div id="preferencesMessage" class="message"></div>
+   <hr class="divider"><h3>Notifications</h3><p class="muted">Receive in-app alerts about account and restaurant activity on this device.</p>
+   <button class="btn btn-light" id="enableNotificationsBtn">Enable browser notifications</button><p class="muted" id="notificationPermissionText" style="font-size:12px"></p>
+   <hr class="divider"><h3>Restaurant Settings</h3><p class="muted">Choose a restaurant to edit its details.</p>
+   <div class="form-group"><label>Select restaurant</label><select id="settingsRestaurant"><option value="">No restaurant selected</option></select></div>
+   <div id="restaurantSettingsFields" class="hidden">
+    <div class="form-group"><label>Restaurant name</label><input id="editRestaurantName"></div><div class="form-group"><label>Description</label><textarea id="editRestaurantDescription"></textarea></div><div class="form-group"><label>Phone</label><input id="editRestaurantPhone"></div><div class="form-group"><label>Address</label><input id="editRestaurantAddress"></div>
+    <div class="form-group"><label>Restaurant currency</label><select id="editRestaurantCurrency"><option value="SSP">SSP</option><option value="USD">USD</option><option value="KES">KES</option><option value="UGX">UGX</option></select></div>
+    <div class="form-group"><label>Restaurant language</label><select id="editRestaurantLanguage"><option value="en">English</option><option value="ar">Arabic</option><option value="sw">Kiswahili</option></select></div>
+    <button class="btn btn-red" id="saveRestaurantSettingsBtn">Save Restaurant Changes</button><div id="restaurantSettingsMessage" class="message"></div>
+   </div>
+   <div class="settings-note">Your account preferences are saved on this device. Restaurant changes are saved to Supabase.</div>
+  </div>
+  <div class="panel"><h3>Account Security</h3><p class="muted">Sign out of your DineLink account on this device.</p><button class="btn btn-red" id="logoutBtn">Sign Out</button></div>
+  <div class="panel"><h3>About DineLink</h3><p class="muted">Every Restaurant. One Platform.</p><p class="muted" style="font-size:12px">Version 3.0.0</p></div>
+ </div>
+</section>
 </main>
-
 <footer><div class="brand">Dine<span>Link</span></div><p>Every Restaurant. One Platform.</p><p class="footer-muted">© 2026 DineLink. All rights reserved.</p></footer>
-
+<div id="toast" class="toast hidden" role="status"></div>
 <script type="module">
-  import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
-  const SUPABASE_URL = "https://mfagpfrqasmrnytcrpxz.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_gpzRYh9_FhL1xjDIzgBCBQ_EoKY7UkP";
-  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-  });
-
-  const $ = id => document.getElementById(id);
-  let currentUser = null;
-  let publicRestaurants = [];
-  let myRestaurantsData = [];
-  let selectedRestaurant = null;
-  let loadingInterface = false;
-
-  function showMessage(id, message, type = "error") {
-    const el = $(id); if (!el) return;
-    el.textContent = message; el.className = "message " + type;
-  }
-  function clearMessage(id) {
-    const el = $(id); if (!el) return;
-    el.textContent = ""; el.className = "message";
-  }
-  function showSection(id) {
-    ["authSection","dashboardSection"].forEach(section => $(section).classList.add("hidden"));
-    if (id) { $(id).classList.remove("hidden"); $(id).scrollIntoView({behavior:"smooth",block:"start"}); }
-  }
-  function openAuth() { showSection("authSection"); $("authEmail").focus(); }
-  function showDashboardPage(pageId) {
-    document.querySelectorAll(".dashboard-page").forEach(page => page.classList.remove("active"));
-    document.querySelectorAll(".dash-tab").forEach(tab => tab.classList.toggle("active",tab.dataset.page===pageId));
-    const page = $(pageId); if (page) page.classList.add("active");
-    // Settings content is only displayed while the Settings tab is selected.
-  }
-  document.querySelectorAll(".dash-tab").forEach(tab => tab.addEventListener("click",()=>showDashboardPage(tab.dataset.page)));
-  $("overviewAddBtn").addEventListener("click",()=>showDashboardPage("registerPage"));
-  $("myAddBtn").addEventListener("click",()=>showDashboardPage("registerPage"));
-  $("overviewSettingsBtn").addEventListener("click",()=>showDashboardPage("settingsPage"));
-  $("closeSettingsBtn").addEventListener("click",()=>showDashboardPage("overviewPage"));
-
-  function makeSlug(name) {
-    return name.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+
-      "-"+Math.random().toString(36).slice(2,7);
-  }
-  function safeText(value) {
-    return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
-  }
-
-  function updateConnectionStatus() {
-    const online = navigator.onLine;
-    const el = $("connectionStatus");
-    if (!el) return;
-    el.textContent = online ? "● Online" : "● Offline";
-    el.className = online ? "status" : "status offline";
-  }
-  window.addEventListener("online",updateConnectionStatus);
-  window.addEventListener("offline",updateConnectionStatus);
-
-  function loadPreferences() {
-    $("settingsLanguage").value = localStorage.getItem("dinelink_language") || "en";
-    $("settingsCurrency").value = localStorage.getItem("dinelink_currency") || "SSP";
-  }
-  $("savePreferencesBtn").addEventListener("click",()=>{
-    localStorage.setItem("dinelink_language",$("settingsLanguage").value);
-    localStorage.setItem("dinelink_currency",$("settingsCurrency").value);
-    showMessage("preferencesMessage","Preferences saved on this device.","success");
-    setTimeout(()=>showDashboardPage("overviewPage"),650);
-  });
-
-  $("loginNav").addEventListener("click",()=>{
-    if(currentUser){showSection("dashboardSection");showDashboardPage("overviewPage");}
-    else openAuth();
-  });
-  $("registerNav").addEventListener("click",openAuth);
-  $("heroRegister").addEventListener("click",openAuth);
-
-  $("sendCodeBtn").addEventListener("click",async()=>{
-    clearMessage("authMessage");
-    const email=$("authEmail").value.trim();
-    if(!email||!email.includes("@")){showMessage("authMessage","Enter a valid email address.");return;}
-    const button=$("sendCodeBtn");button.disabled=true;button.textContent="Sending...";
-    try{
-      const {error}=await supabase.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
-      if(error)throw error;
-      $("otpArea").classList.remove("hidden");
-      showMessage("authMessage","Verification code sent. Check your email.","success");
-    }catch(error){showMessage("authMessage",error.message);}
-    finally{button.disabled=false;button.textContent="Send verification code";}
-  });
-
-  $("verifyCodeBtn").addEventListener("click",async()=>{
-    clearMessage("authMessage");
-    const email=$("authEmail").value.trim(),token=$("authCode").value.trim();
-    if(!token){showMessage("authMessage","Enter the verification code.");return;}
-    const button=$("verifyCodeBtn");button.disabled=true;button.textContent="Verifying...";
-    try{
-      const {data,error}=await supabase.auth.verifyOtp({email,token,type:"email"});
-      if(error)throw error;
-      currentUser=data.user||data.session?.user||null;
-      if(!currentUser){const result=await supabase.auth.getUser();if(result.error)throw result.error;currentUser=result.data.user;}
-      await updateInterface();
-    }catch(error){showMessage("authMessage",error.message);}
-    finally{button.disabled=false;button.textContent="Verify and sign in";}
-  });
-
-  async function loadRestaurants() {
-    $("restaurantList").innerHTML='<div class="loading">Loading restaurants...</div>';
-    try{
-      const {data,error}=await supabase.from("restaurants")
-        .select("id,name,description,logo_url,cover_url,address,slug")
-        .eq("is_published",true).order("created_at",{ascending:false});
-      if(error)throw error;
-      publicRestaurants=data||[];
-      renderRestaurants(publicRestaurants);
-    }catch(error){
-      $("restaurantList").textContent="Could not load restaurants: "+error.message;
-      console.error("Public restaurant loading error:",error);
-    }
-  }
-  function renderRestaurants(items) {
-    if(!items.length){$("restaurantList").innerHTML='<div class="loading">No published restaurants yet. Be the first to register!</div>';return;}
-    $("restaurantList").innerHTML=items.map(r=>{
-      const image=r.cover_url||r.logo_url;
-      return `<article class="restaurant-card"><div class="restaurant-cover">${image?`<img src="${safeText(image)}" alt="${safeText(r.name)}">`:"🍽️"}</div>
-        <div class="restaurant-info"><h3>${safeText(r.name)}</h3><p>${safeText(r.description||"Welcome to our restaurant.")}</p>
-        <p>📍 ${safeText(r.address||"Location not added")}</p><span class="muted" style="font-size:12px">DineLink restaurant</span></div></article>`;
-    }).join("");
-  }
-  $("searchInput").addEventListener("input",event=>{
-    const q=event.target.value.toLowerCase().trim();
-    renderRestaurants(publicRestaurants.filter(r=>(r.name||"").toLowerCase().includes(q)||(r.description||"").toLowerCase().includes(q)||(r.address||"").toLowerCase().includes(q)));
-  });
-  $("refreshRestaurantsBtn").addEventListener("click",loadRestaurants);
-
-  async function getAuthenticatedUser() {
-    const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
-    if(sessionError)throw sessionError;
-    if(!sessionData.session){currentUser=null;throw new Error("Your session has expired. Please sign in again.");}
-    const {data,error}=await supabase.auth.getUser();
-    if(error)throw error;
-    if(!data.user){currentUser=null;throw new Error("We could not verify your account. Please sign in again.");}
-    currentUser=data.user;return data.user;
-  }
-
-  // CREATE RESTAURANT: SHOW THE COMPLETE SUPABASE ERROR, NOT A GENERIC MESSAGE.
-  $("createRestaurantBtn").addEventListener("click",async()=>{
-    clearMessage("restaurantMessage");
-    const button=$("createRestaurantBtn");button.disabled=true;button.textContent="Creating...";
-    try{
-      const user=await getAuthenticatedUser();
-      const name=$("restaurantName").value.trim();
-      const description=$("restaurantDescription").value.trim();
-      const phone=$("restaurantPhone").value.trim();
-      const address=$("restaurantAddress").value.trim();
-      const currency=$("restaurantCurrency").value;
-      if(name.length<2)throw new Error("Enter a restaurant name with at least 2 characters.");
-      const payload={owner_id:user.id,name,slug:makeSlug(name),description,phone,address,currency,language:"en",is_published:false};
-      const {data,error}=await supabase.from("restaurants").insert(payload)
-        .select("id,name,description,phone,address,currency,language,is_published,slug,owner_id").single();
-      if(error){
-        console.error("FULL SUPABASE RESTAURANT INSERT ERROR:",error);
-        throw new Error(
-          "Supabase error: "+(error.message||"Unknown error")+
-          "\nCode: "+(error.code||"Not provided")+
-          "\nDetails: "+(error.details||"None")+
-          "\nHint: "+(error.hint||"None")
-        );
-      }
-      showMessage("restaurantMessage","Restaurant created successfully! It is private until you publish it.","success");
-      $("restaurantName").value="";$("restaurantDescription").value="";$("restaurantPhone").value="";$("restaurantAddress").value="";
-      await loadMyRestaurants();await loadRestaurants();await fillRestaurantSettings();
-      showDashboardPage("myRestaurantsPage");
-    }catch(error){
-      showMessage("restaurantMessage",error.message||String(error));
-      console.error("Restaurant creation error:",error);
-    }finally{button.disabled=false;button.textContent="Create Restaurant";}
-  });
-
-  async function loadMyRestaurants() {
-    if(!currentUser)return;
-    $("myRestaurants").innerHTML='<div class="loading">Loading your restaurants...</div>';
-    $("overviewRestaurants").innerHTML='<div class="loading">Loading your restaurants...</div>';
-    try{
-      const user=await getAuthenticatedUser();
-      const {data,error}=await supabase.from("restaurants")
-        .select("id,name,description,address,phone,currency,language,is_published,slug,owner_id")
-        .eq("owner_id",user.id).order("created_at",{ascending:false});
-      if(error)throw error;
-      myRestaurantsData=data||[];
-      $("restaurantCount").textContent=myRestaurantsData.length;
-      if(!myRestaurantsData.length){
-        const empty="You haven't registered a restaurant yet.";
-        $("myRestaurants").textContent=empty;$("overviewRestaurants").textContent=empty;return;
-      }
-      const html=myRestaurantsData.map(r=>`<div class="restaurant-row"><strong>${safeText(r.name)}</strong>
-        <p class="muted" style="font-size:13px;margin:7px 0">${safeText(r.address||"No address added")}</p>
-        <span class="status ${r.is_published?"":"private"}">${r.is_published?"Published":"Private / Unpublished"}</span></div>`).join("");
-      $("myRestaurants").innerHTML=html;$("overviewRestaurants").innerHTML=html;
-    }catch(error){
-      $("myRestaurants").textContent=error.message;$("overviewRestaurants").textContent=error.message;
-      console.error("My restaurants error:",error);
-    }
-  }
-
-  async function fillRestaurantSettings() {
-    if(!currentUser)return;
-    const select=$("settingsRestaurant");
-    select.innerHTML='<option value="">Select a restaurant</option>';
-    myRestaurantsData.forEach(r=>{
-      const option=document.createElement("option");option.value=r.id;option.textContent=r.name;select.appendChild(option);
-    });
-    $("restaurantSettingsFields").classList.add("hidden");
-    selectedRestaurant=null;
-  }
-  $("settingsRestaurant").addEventListener("change",()=>{
-    clearMessage("restaurantSettingsMessage");
-    const id=$("settingsRestaurant").value;
-    selectedRestaurant=myRestaurantsData.find(r=>r.id===id)||null;
-    if(!selectedRestaurant){$("restaurantSettingsFields").classList.add("hidden");return;}
-    $("restaurantSettingsFields").classList.remove("hidden");
-    $("editRestaurantName").value=selectedRestaurant.name||"";
-    $("editRestaurantDescription").value=selectedRestaurant.description||"";
-    $("editRestaurantPhone").value=selectedRestaurant.phone||"";
-    $("editRestaurantAddress").value=selectedRestaurant.address||"";
-    $("editRestaurantCurrency").value=selectedRestaurant.currency||"SSP";
-    $("editRestaurantLanguage").value=selectedRestaurant.language||"en";
-  });
-
-  $("saveRestaurantSettingsBtn").addEventListener("click",async()=>{
-    clearMessage("restaurantSettingsMessage");
-    const button=$("saveRestaurantSettingsBtn");button.disabled=true;button.textContent="Saving...";
-    try{
-      const user=await getAuthenticatedUser();
-      if(!selectedRestaurant)throw new Error("Select a restaurant first.");
-      const updates={
-        name:$("editRestaurantName").value.trim(),
-        description:$("editRestaurantDescription").value.trim(),
-        phone:$("editRestaurantPhone").value.trim(),
-        address:$("editRestaurantAddress").value.trim(),
-        currency:$("editRestaurantCurrency").value,
-        language:$("editRestaurantLanguage").value
-      };
-      if(updates.name.length<2)throw new Error("Enter a valid restaurant name.");
-      const {data,error}=await supabase.from("restaurants").update(updates)
-        .eq("id",selectedRestaurant.id).eq("owner_id",user.id).select().single();
-      if(error)throw error;
-      await loadMyRestaurants();await loadRestaurants();await fillRestaurantSettings();
-      showDashboardPage("overviewPage");
-    }catch(error){
-      showMessage("restaurantSettingsMessage",error.message||String(error));
-      console.error("Restaurant settings error:",error);
-    }finally{button.disabled=false;button.textContent="Save Restaurant Changes";}
-  });
-
-  async function updateInterface() {
-    if(loadingInterface)return;
-    loadingInterface=true;
-    try{
-      if(currentUser){
-        $("loginNav").textContent="My Dashboard";$("registerNav").classList.add("hidden");
-        $("userEmail").textContent=currentUser.email||"";$("settingsEmail").value=currentUser.email||"";
-        showSection("dashboardSection");showDashboardPage("overviewPage");loadPreferences();updateConnectionStatus();
-        await loadMyRestaurants();await fillRestaurantSettings();
-      }else{
-        $("loginNav").textContent="Login";$("registerNav").classList.remove("hidden");showSection(null);
-      }
-    }finally{loadingInterface=false;}
-  }
-
-  $("overviewRefreshBtn").addEventListener("click",async()=>{
-    await loadMyRestaurants();await loadRestaurants();await fillRestaurantSettings();
-  });
-
-  $("logoutBtn").addEventListener("click",async()=>{
-    const button=$("logoutBtn");button.disabled=true;button.textContent="Signing out...";
-    try{
-      const {error}=await supabase.auth.signOut();if(error)throw error;
-      currentUser=null;myRestaurantsData=[];selectedRestaurant=null;
-      $("otpArea").classList.add("hidden");$("authCode").value="";
-      await updateInterface();
-    }catch(error){alert(error.message);}
-    finally{button.disabled=false;button.textContent="Sign Out";}
-  });
-
-  supabase.auth.onAuthStateChange((_event,session)=>{
-    currentUser=session?.user||null;
-    setTimeout(()=>updateInterface(),0);
-  });
-
-  async function startApp() {
-    loadPreferences();updateConnectionStatus();
-    try{
-      const {data,error}=await supabase.auth.getSession();if(error)throw error;
-      currentUser=data.session?.user||null;
-      await updateInterface();await loadRestaurants();
-    }catch(error){console.error("Startup error:",error);await loadRestaurants();}
-  }
-  $("exploreBtn").addEventListener("click",()=>$("restaurants").scrollIntoView({behavior:"smooth"}));
-  startApp();
+import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const SUPABASE_URL="https://mfagpfrqasmrnytcrpxz.supabase.co";
+const SUPABASE_KEY="sb_publishable_gpzRYh9_FhL1xjDIzgBCBQ_EoKY7UkP";
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+let currentUser=null,restaurants=[],selectedRestaurant=null,loadingInterface=false,toastTimer;
+const NOTICE_KEY="dinelink_local_notifications_v1";
+function showMessage(id,msg,type="error"){const e=$(id);if(e){e.textContent=msg;e.className="message "+type}}
+function clearMessage(id){const e=$(id);if(e){e.textContent="";e.className="message"}}
+function toast(msg){const e=$("toast");e.textContent=msg;e.classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.add("hidden"),3200)}
+function readNotices(){try{return JSON.parse(localStorage.getItem(NOTICE_KEY)||"[]")}catch{return []}}
+function saveNotices(items){localStorage.setItem(NOTICE_KEY,JSON.stringify(items.slice(0,40)));renderNotices()}
+function addNotice(title,body){const items=readNotices();items.unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2),title,body,time:new Date().toLocaleString(),read:false});saveNotices(items);toast(title+": "+body);if("Notification"in window&&Notification.permission==="granted"){try{new Notification(title,{body})}catch{}}}
+function renderNotices(){const items=readNotices();$("notificationCount").textContent=items.filter(n=>!n.read).length;$("notificationList").innerHTML=items.length?items.map(n=>`<div class="notification-item"><strong>${safeText(n.title)}</strong><div>${safeText(n.body)}</div><small>${safeText(n.time)}</small></div>`).join(""):'<div class="notification-empty">No notifications yet.</div>'}
+$("notificationBtn").addEventListener("click",()=>{$("notificationPanel").classList.toggle("hidden");const items=readNotices().map(n=>({...n,read:true}));saveNotices(items)});
+$("clearNotificationsBtn").addEventListener("click",()=>{saveNotices([]);toast("Notifications cleared.")});
+$("enableNotificationsBtn").addEventListener("click",async()=>{if(!("Notification"in window)){toast("Browser notifications are not supported on this device.");return}try{const permission=await Notification.requestPermission();$("notificationPermissionText").textContent="Browser notification permission: "+permission;toast(permission==="granted"?"Browser notifications enabled.":"Browser notifications were not enabled.")}catch(e){toast("Could not request notification permission.")}});
+function safeText(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function showSection(id){["authSection","dashboardSection"].forEach(s=>$(s).classList.add("hidden"));if(id){$(id).classList.remove("hidden");$(id).scrollIntoView({behavior:"smooth",block:"start"})}}
+function openAuth(){showSection("authSection");$("authEmail").focus()}
+function showDashboardPage(id){document.querySelectorAll(".dashboard-page").forEach(p=>p.classList.remove("active"));document.querySelectorAll(".dash-tab").forEach(t=>t.classList.toggle("active",t.dataset.page===id));$(id).classList.add("active")}
+document.querySelectorAll(".dash-tab").forEach(t=>t.addEventListener("click",()=>showDashboardPage(t.dataset.page)));
+$("overviewAddBtn").addEventListener("click",()=>showDashboardPage("registerPage"));$("myAddBtn").addEventListener("click",()=>showDashboardPage("registerPage"));$("overviewSettingsBtn").addEventListener("click",()=>showDashboardPage("settingsPage"));
+function makeSlug(name){return name.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Math.random().toString(36).slice(2,7)}
+function loadPreferences(){$("settingsLanguage").value=localStorage.getItem("dinelink_language")||"en";$("settingsCurrency").value=localStorage.getItem("dinelink_currency")||"SSP"}
+$("savePreferencesBtn").addEventListener("click",()=>{localStorage.setItem("dinelink_language",$("settingsLanguage").value);localStorage.setItem("dinelink_currency",$("settingsCurrency").value);showMessage("preferencesMessage","Preferences saved on this device.","success");addNotice("Settings saved","Your DineLink preferences were updated.");showDashboardPage("overviewPage")});
+$("loginNav").addEventListener("click",()=>{if(currentUser){showSection("dashboardSection");showDashboardPage("overviewPage")}else openAuth()});
+$("registerNav").addEventListener("click",openAuth);$("heroRegister").addEventListener("click",openAuth);
+$("sendCodeBtn").addEventListener("click",async()=>{clearMessage("authMessage");const email=$("authEmail").value.trim();if(!email||!email.includes("@")){showMessage("authMessage","Enter a valid email address.");return}const b=$("sendCodeBtn");b.disabled=true;b.textContent="Sending...";try{const{error}=await supabase.auth.signInWithOtp({email,options:{shouldCreateUser:true}});if(error)throw error;$("otpArea").classList.remove("hidden");showMessage("authMessage","Verification code sent. Check your email.","success");addNotice("Sign-in code sent","Check your email for your DineLink verification code.")}catch(e){showMessage("authMessage",e.message)}finally{b.disabled=false;b.textContent="Send verification code"}});
+$("verifyCodeBtn").addEventListener("click",async()=>{clearMessage("authMessage");const email=$("authEmail").value.trim(),token=$("authCode").value.trim();if(!token){showMessage("authMessage","Enter the verification code.");return}const b=$("verifyCodeBtn");b.disabled=true;b.textContent="Verifying...";try{const{data,error}=await supabase.auth.verifyOtp({email,token,type:"email"});if(error)throw error;currentUser=data.user||data.session?.user||null;if(!currentUser){const r=await supabase.auth.getUser();if(r.error)throw r.error;currentUser=r.data.user}await updateInterface();addNotice("Welcome to DineLink","You are now signed in.")}catch(e){showMessage("authMessage",e.message)}finally{b.disabled=false;b.textContent="Verify and sign in"}});
+async function loadRestaurants(){ $("restaurantList").innerHTML='<div class="loading">Loading restaurants...</div>';const{data,error}=await supabase.from("restaurants").select("id,name,description,logo_url,cover_url,address,slug").eq("is_published",true).order("created_at",{ascending:false});if(error){$("restaurantList").textContent="Could not load restaurants. Check your internet connection.";console.error(error);return}renderRestaurants(data||[])}
+function renderRestaurants(items){if(!items.length){$("restaurantList").innerHTML='<div class="loading">No published restaurants yet. Be the first to register!</div>';return}$("restaurantList").innerHTML=items.map(r=>{const image=r.cover_url||r.logo_url;return `<article class="restaurant-card"><div class="restaurant-cover">${image?`<img src="${safeText(image)}" alt="${safeText(r.name)}">`:"🍽️"}</div><div class="restaurant-info"><h3>${safeText(r.name)}</h3><p>${safeText(r.description||"Welcome to our restaurant.")}</p><p>📍 ${safeText(r.address||"Location not added")}</p><span class="muted" style="font-size:12px">DineLink restaurant</span></div></article>`}).join("")}
+$("searchInput").addEventListener("input",e=>{const q=e.target.value.toLowerCase().trim();const{data}= {data:publicRestaurants};renderRestaurants((data||[]).filter(r=>(r.name||"").toLowerCase().includes(q)||(r.description||"").toLowerCase().includes(q)||(r.address||"").toLowerCase().includes(q)))});
+let publicRestaurants=[];
+async function loadPublicRestaurants(){const{data,error}=await supabase.from("restaurants").select("id,name,description,logo_url,cover_url,address,slug").eq("is_published",true).order("created_at",{ascending:false});if(error){$("restaurantList").textContent="Could not load restaurants. Check your internet connection.";console.error(error);return}publicRestaurants=data||[];renderRestaurants(publicRestaurants)}
+async function getAuthenticatedUser(){const{data:s,error:se}=await supabase.auth.getSession();if(se)throw se;if(!s.session)throw new Error("Your session has expired. Please sign in again.");const{data,error}=await supabase.auth.getUser();if(error)throw error;if(!data.user)throw new Error("We could not verify your account. Please sign in again.");currentUser=data.user;return data.user}
+$("createRestaurantBtn").addEventListener("click",async()=>{clearMessage("restaurantMessage");const b=$("createRestaurantBtn");b.disabled=true;b.textContent="Creating...";try{const user=await getAuthenticatedUser();const name=$("restaurantName").value.trim(),description=$("restaurantDescription").value.trim(),phone=$("restaurantPhone").value.trim(),address=$("restaurantAddress").value.trim(),currency=$("restaurantCurrency").value;if(name.length<2)throw new Error("Enter a restaurant name with at least 2 characters.");const{data:authCheck,error:checkError}=await supabase.rpc("dinelink_check_auth");if(checkError)throw new Error("Could not verify database identity: "+checkError.message+". Run the DineLink repair SQL provided with this file.");if(!authCheck?.user_id||authCheck.user_id!==user.id)throw new Error("Authentication mismatch. App account: "+user.id+"; database account: "+(authCheck?.user_id||"NULL")+". Sign out, sign in again, then retry.");const{data,error}=await supabase.rpc("dinelink_create_restaurant",{p_name:name,p_description:description,p_phone:phone,p_address:address,p_currency:currency,p_language:"en",p_slug:makeSlug(name)});if(error)throw new Error("Restaurant creation failed ("+(error.code||"no code")+"): "+error.message+(error.details?" | Details: "+error.details:"")+(error.hint?" | Hint: "+error.hint:""));if(!data)throw new Error("Supabase did not return the created restaurant.");showMessage("restaurantMessage","Restaurant created successfully! It is private until you publish it.","success");$("restaurantName").value="";$("restaurantDescription").value="";$("restaurantPhone").value="";$("restaurantAddress").value="";addNotice("Restaurant created",name+" was added to your account.");await loadMyRestaurants();await loadPublicRestaurants();await fillRestaurantSettings();showDashboardPage("myRestaurantsPage")}catch(e){showMessage("restaurantMessage",e.message);console.error("Restaurant creation:",e)}finally{b.disabled=false;b.textContent="Create Restaurant"}});
+async function loadMyRestaurants(){if(!currentUser)return;$("myRestaurants").innerHTML='<div class="loading">Loading your restaurants...</div>';$("overviewRestaurants").innerHTML='<div class="loading">Loading your restaurants...</div>';try{const user=await getAuthenticatedUser();const{data,error}=await supabase.from("restaurants").select("id,name,description,address,phone,currency,language,is_published,slug,owner_id").eq("owner_id",user.id).order("created_at",{ascending:false});if(error)throw error;restaurants=data||[];$("restaurantCount").textContent=restaurants.length;if(!restaurants.length){$("myRestaurants").textContent="You haven't registered a restaurant yet.";$("overviewRestaurants").textContent="You haven't registered a restaurant yet.";return}const html=restaurants.map(r=>`<div class="restaurant-row"><strong>${safeText(r.name)}</strong><p class="muted" style="font-size:13px;margin:7px 0">${safeText(r.address||"No address added")}</p><span class="status ${r.is_published?"":"private"}">${r.is_published?"Published":"Private / Unpublished"}</span></div>`).join("");$("myRestaurants").innerHTML=html;$("overviewRestaurants").innerHTML=html}catch(e){$("myRestaurants").textContent=e.message;$("overviewRestaurants").textContent=e.message;console.error(e)}}
+async function fillRestaurantSettings(){const select=$("settingsRestaurant");select.innerHTML='<option value="">Select a restaurant</option>';restaurants.forEach(r=>{const o=document.createElement("option");o.value=r.id;o.textContent=r.name;select.appendChild(o)});$("restaurantSettingsFields").classList.add("hidden")}
+$("settingsRestaurant").addEventListener("change",()=>{clearMessage("restaurantSettingsMessage");const id=$("settingsRestaurant").value;selectedRestaurant=restaurants.find(r=>r.id===id)||null;if(!selectedRestaurant){$("restaurantSettingsFields").classList.add("hidden");return}$("restaurantSettingsFields").classList.remove("hidden");$("editRestaurantName").value=selectedRestaurant.name||"";$("editRestaurantDescription").value=selectedRestaurant.description||"";$("editRestaurantPhone").value=selectedRestaurant.phone||"";$("editRestaurantAddress").value=selectedRestaurant.address||"";$("editRestaurantCurrency").value=selectedRestaurant.currency||"SSP";$("editRestaurantLanguage").value=selectedRestaurant.language||"en"});
+$("saveRestaurantSettingsBtn").addEventListener("click",async()=>{clearMessage("restaurantSettingsMessage");const b=$("saveRestaurantSettingsBtn");b.disabled=true;b.textContent="Saving...";try{const user=await getAuthenticatedUser();if(!selectedRestaurant)throw new Error("Select a restaurant first.");const updates={name:$("editRestaurantName").value.trim(),description:$("editRestaurantDescription").value.trim(),phone:$("editRestaurantPhone").value.trim(),address:$("editRestaurantAddress").value.trim(),currency:$("editRestaurantCurrency").value,language:$("editRestaurantLanguage").value};if(updates.name.length<2)throw new Error("Enter a valid restaurant name.");const{data,error}=await supabase.from("restaurants").update(updates).eq("id",selectedRestaurant.id).eq("owner_id",user.id).select().single();if(error)throw error;showMessage("restaurantSettingsMessage","Restaurant settings saved successfully.","success");addNotice("Restaurant updated",updates.name+" settings were saved.");await loadMyRestaurants();await loadPublicRestaurants();await fillRestaurantSettings();$("settingsRestaurant").value=data.id;selectedRestaurant=data;$("restaurantSettingsFields").classList.remove("hidden");$("editRestaurantName").value=data.name||"";$("editRestaurantDescription").value=data.description||"";$("editRestaurantPhone").value=data.phone||"";$("editRestaurantAddress").value=data.address||"";$("editRestaurantCurrency").value=data.currency||"SSP";$("editRestaurantLanguage").value=data.language||"en";showDashboardPage("overviewPage")}catch(e){showMessage("restaurantSettingsMessage",e.message);console.error(e)}finally{b.disabled=false;b.textContent="Save Restaurant Changes"}});
+async function updateInterface(){if(loadingInterface)return;loadingInterface=true;try{if(currentUser){$("loginNav").textContent="My Dashboard";$("registerNav").classList.add("hidden");$("notificationWrap").classList.remove("hidden");$("userEmail").textContent=currentUser.email||"";$("settingsEmail").value=currentUser.email||"";showSection("dashboardSection");showDashboardPage("overviewPage");loadPreferences();await loadMyRestaurants();await fillRestaurantSettings()}else{$("loginNav").textContent="Login";$("registerNav").classList.remove("hidden");$("notificationWrap").classList.add("hidden");showSection(null)}}finally{loadingInterface=false}}
+$("logoutBtn").addEventListener("click",async()=>{const b=$("logoutBtn");b.disabled=true;b.textContent="Signing out...";try{const{error}=await supabase.auth.signOut();if(error)throw error;currentUser=null;restaurants=[];selectedRestaurant=null;$("otpArea").classList.add("hidden");$("authCode").value="";await updateInterface();toast("You have signed out.")}catch(e){alert(e.message)}finally{b.disabled=false;b.textContent="Sign Out"}});
+$("refreshBtn").addEventListener("click",async()=>{try{await loadMyRestaurants();await loadPublicRestaurants();toast("DineLink data refreshed.")}catch(e){toast("Refresh failed: "+e.message)}});
+window.addEventListener("online",()=>{$("connectionStatus").textContent="Online";$("connectionStatus").className="status";toast("Internet connection restored.")});
+window.addEventListener("offline",()=>{$("connectionStatus").textContent="Offline";$("connectionStatus").className="status offline";toast("You are offline. Server changes are unavailable.")});
+supabase.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;setTimeout(()=>updateInterface(),0)});
+async function startApp(){loadPreferences();renderNotices();$("notificationPermissionText").textContent=("Notification"in window)?"Browser notification permission: "+Notification.permission:"Browser notifications are not supported.";if(!navigator.onLine){$("connectionStatus").textContent="Offline";$("connectionStatus").className="status offline"}try{const{data,error}=await supabase.auth.getSession();if(error)throw error;currentUser=data.session?.user||null;await updateInterface();await loadPublicRestaurants()}catch(e){console.error("Startup:",e);await loadPublicRestaurants()}}
+$("exploreBtn").addEventListener("click",()=>$("restaurants").scrollIntoView({behavior:"smooth"}));
+startApp();
 </script>
 </body>
 </html>
