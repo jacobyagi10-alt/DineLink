@@ -87,6 +87,10 @@
     .quick-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
     .tip-card{background:linear-gradient(120deg,#fff5e9,#fff);border:1px solid #f5dfc8;border-radius:14px;padding:17px;margin-top:15px}
     .small-note{font-size:12px;color:var(--muted);line-height:1.6}
+    .menu-item-row,.order-row{padding:14px 0;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+    .menu-item-row img{width:58px;height:58px;object-fit:cover;border-radius:10px}
+    .qr-box{background:#fff;padding:18px;border:1px solid var(--border);border-radius:14px;display:inline-block;text-align:center}
+    .qr-box img{width:220px;height:220px;max-width:100%}
     footer{background:#32170f;color:#fff;padding:35px 6%;text-align:center;font-size:13px;margin-top:30px}
     footer .brand{font-size:25px} footer span{color:#ffe2a0}.footer-muted{color:#d8c6bd}
     @media(max-width:600px){
@@ -138,7 +142,7 @@
       <div class="feature"><div class="feature-icon">📱</div><h3>QR Menus</h3><p>Customers can scan a restaurant QR code using their phone camera to open its digital menu.</p></div>
       <div class="feature"><div class="feature-icon">🍽️</div><h3>Restaurant Pages</h3><p>Restaurants can showcase their identity, photos, menus, prices and announcements.</p></div>
       <div class="feature"><div class="feature-icon">📊</div><h3>Management</h3><p>Restaurant owners can manage their restaurant and team from one dashboard.</p></div>
-      <div class="feature"><div class="feature-icon">📴</div><h3>Offline Awareness</h3><p>DineLink shows your connection status. Full offline order syncing is a future implementation, not yet enabled.</p></div>
+      <div class="feature"><div class="feature-icon">📴</div><h3>Offline Awareness</h3><p>DineLink shows your connection status. Offline order drafts are saved locally. Cloud sync requires the matching database policies and is not represented as confirmed until sent.</p></div>
     </div>
   </section>
 
@@ -174,6 +178,9 @@
       <button class="dash-tab active" data-page="overviewPage">Overview</button>
       <button class="dash-tab" data-page="registerPage">Add Restaurant</button>
       <button class="dash-tab" data-page="myRestaurantsPage">My Restaurants</button>
+      <button class="dash-tab" data-page="menuPage">Menu</button>
+      <button class="dash-tab" data-page="liveOrdersPage">Live Orders</button>
+      <button class="dash-tab" data-page="qrPage">My QR</button>
       <button class="dash-tab" data-page="offlineOrdersPage">Offline Orders</button>
       <button class="dash-tab" data-page="settingsPage">Settings</button>
     </div>
@@ -209,6 +216,37 @@
       <div class="panel">
         <div class="dashboard-header"><div><h3>Your Restaurants</h3><p class="muted">Restaurants registered under your account.</p></div><button class="btn btn-red btn-small" id="myAddBtn">+ Add</button></div>
         <div id="myRestaurants" class="loading">Loading your restaurants...</div>
+      </div>
+    </div>
+
+    <div class="dashboard-page" id="menuPage">
+      <div class="panel">
+        <h3>Menu Manager</h3><p class="muted">Add and manage items for a restaurant you own.</p>
+        <div class="form-group"><label>Restaurant</label><select id="menuRestaurant"><option value="">Choose restaurant</option></select></div>
+        <div class="form-group"><label>Item name</label><input id="menuItemName" placeholder="e.g. Beef stew"></div>
+        <div class="form-group"><label>Description</label><textarea id="menuItemDescription" placeholder="Short description"></textarea></div>
+        <div class="form-group"><label>Category</label><select id="menuItemCategory"><option>Food</option><option>Drink</option><option>Dessert</option></select></div>
+        <div class="form-group"><label>Price</label><input id="menuItemPrice" type="number" min="0" step="0.01" placeholder="0"></div>
+        <div class="form-group"><label>Photo (optional, compressed)</label><input id="menuItemPhoto" type="file" accept="image/*"><p class="small-note">Photos are resized before upload. Configure a public Supabase Storage bucket named <b>menu-photos</b> for photo uploads.</p></div>
+        <button class="btn btn-red" id="saveMenuItemBtn">Save Menu Item</button><div id="menuMessage" class="message"></div>
+      </div>
+      <div class="panel"><div class="dashboard-header"><h3>Menu Items</h3><button class="btn btn-light btn-small" id="reloadMenuBtn">Reload</button></div><div id="menuItemsList" class="loading">Choose a restaurant to load its menu.</div></div>
+    </div>
+
+    <div class="dashboard-page" id="liveOrdersPage">
+      <div class="panel"><div class="dashboard-header"><div><h3>Live Orders</h3><p class="muted">Orders placed for your selected restaurant.</p></div><button class="btn btn-light btn-small" id="reloadOrdersBtn">Refresh</button></div>
+        <div class="form-group"><label>Restaurant</label><select id="ordersRestaurant"><option value="">Choose restaurant</option></select></div>
+        <div id="liveOrdersList" class="loading">Choose a restaurant.</div>
+      </div>
+      <div class="panel"><h3>Kitchen Screen</h3><p class="small-note">Orders marked Cooking are shown here for kitchen staff.</p><div id="kitchenOrdersList">No kitchen orders loaded.</div></div>
+    </div>
+
+    <div class="dashboard-page" id="qrPage">
+      <div class="panel"><h3>Restaurant & Table QR Codes</h3><p class="muted">Create a QR link for each table. Customers can scan it with their phone camera.</p>
+        <div class="form-group"><label>Restaurant</label><select id="qrRestaurant"><option value="">Choose restaurant</option></select></div>
+        <div class="form-group"><label>Table number</label><input id="qrTableNumber" type="number" min="1" value="1"></div>
+        <button class="btn btn-red" id="makeQrBtn">Generate Table QR</button><div id="qrResult" style="margin-top:18px"></div>
+        <p class="small-note">The QR opens this same DineLink page with restaurant and table details. Your hosting URL must be HTTPS and public.</p>
       </div>
     </div>
 
@@ -253,7 +291,7 @@
         <button class="btn btn-light" id="closeSettingsBtn">Close Settings</button>
       </div>
       <div class="panel"><h3>Account Security</h3><p class="muted">Sign out of your DineLink account on this device.</p><button class="btn btn-red" id="logoutBtn">Sign Out</button></div>
-      <div class="panel"><h3>About DineLink</h3><p class="muted">Every Restaurant. One Platform.</p><p class="muted" style="font-size:12px">Version 2.2.0</p></div>
+      <div class="panel"><h3>About DineLink</h3><p class="muted">Every Restaurant. One Platform.</p><p class="muted" style="font-size:12px">Version 2.3.0</p></div>
     </div>
   </section>
 </main>
@@ -549,6 +587,30 @@
   });
   $("refreshOfflineOrdersBtn").addEventListener("click",refreshOfflineOrders);
 
+  // Menu, order and QR tools. These use the existing DineLink tables.
+  function fillRestaurantSelect(id){const el=$(id);if(!el)return;const previous=el.value;el.innerHTML='<option value="">Choose restaurant</option>';myRestaurantsData.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=r.name;el.appendChild(o)});if(myRestaurantsData.some(r=>r.id===previous))el.value=previous;}
+  async function loadMenuItems(){
+    const rid=$('menuRestaurant').value;if(!rid){$('menuItemsList').textContent='Choose a restaurant to load its menu.';return;}
+    $('menuItemsList').textContent='Loading menu...';
+    try{const {data,error}=await supabase.from('menu_items').select('id,name,description,price,image_url,is_available,category_id').eq('restaurant_id',rid).order('created_at',{ascending:false});if(error)throw error;
+      if(!data?.length){$('menuItemsList').textContent='No menu items yet.';return;}
+      $('menuItemsList').innerHTML=data.map(x=>`<div class="menu-item-row">${x.image_url?`<img src="${safeText(x.image_url)}" alt="">`:''}<div style="flex:1;min-width:150px"><strong>${safeText(x.name)}</strong><p class="small-note">${safeText(x.description||'')}</p><b>${safeText(x.price)} ${safeText(myRestaurantsData.find(r=>r.id===rid)?.currency||'SSP')}</b><p class="small-note">${x.is_available===false?'Unavailable':'Available'}</p></div><div><button class="btn btn-light btn-small" data-toggle-menu="${safeText(x.id)}" data-available="${x.is_available===false?'false':'true'}">${x.is_available===false?'Enable':'Disable'}</button> <button class="btn btn-red btn-small" data-delete-menu="${safeText(x.id)}">Delete</button></div></div>`).join('');
+      $('menuItemsList').querySelectorAll('[data-toggle-menu]').forEach(b=>b.onclick=async()=>{const next=b.dataset.available!=='false';const {error}=await supabase.from('menu_items').update({is_available:!next}).eq('id',b.dataset.toggleMenu).eq('restaurant_id',rid);if(error)alert(error.message);else loadMenuItems()});
+      $('menuItemsList').querySelectorAll('[data-delete-menu]').forEach(b=>b.onclick=async()=>{if(!confirm('Delete this menu item?'))return;const {error}=await supabase.from('menu_items').delete().eq('id',b.dataset.deleteMenu).eq('restaurant_id',rid);if(error)alert(error.message);else loadMenuItems()});
+    }catch(e){$('menuItemsList').textContent='Menu could not load: '+e.message+' (Check menu_items columns and RLS policies).';}
+  }
+  async function compressMenuPhoto(file){if(!file)return null;return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const c=document.createElement('canvas');let w=img.width,h=img.height;const max=700;if(w>h&&w>max){h=Math.round(h*max/w);w=max}else if(h>max){w=Math.round(w*max/h);h=max}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);let q=.75;const loop=()=>{const data=c.toDataURL('image/jpeg',q);if(data.length<135000||q<.25){URL.revokeObjectURL(url);resolve(data)}else{q-=.1;loop()}};loop()};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Could not read photo'))};img.src=url;});}
+  $('menuRestaurant').addEventListener('change',loadMenuItems);$('reloadMenuBtn').addEventListener('click',loadMenuItems);
+  $('saveMenuItemBtn').addEventListener('click',async()=>{clearMessage('menuMessage');const b=$('saveMenuItemBtn');b.disabled=true;try{const rid=$('menuRestaurant').value,name=$('menuItemName').value.trim(),price=Number($('menuItemPrice').value);if(!rid)throw new Error('Choose a restaurant.');if(name.length<2)throw new Error('Enter the item name.');if(!Number.isFinite(price)||price<0)throw new Error('Enter a valid price.');let image_url=null;const file=$('menuItemPhoto').files[0];if(file){const data=await compressMenuPhoto(file);const blob=await (await fetch(data)).blob();const path=`${rid}/${Date.now()}.jpg`;const {error:upErr}=await supabase.storage.from('menu-photos').upload(path,blob,{contentType:'image/jpeg',upsert:true});if(upErr)throw new Error('Photo upload failed: '+upErr.message+' — create the public menu-photos storage bucket.');image_url=supabase.storage.from('menu-photos').getPublicUrl(path).data.publicUrl;}
+    const categoryName=$('menuItemCategory').value;let categoryId=null;const {data:foundCategory,error:catReadError}=await supabase.from('menu_categories').select('id').eq('restaurant_id',rid).eq('name',categoryName).maybeSingle();if(catReadError)throw catReadError;if(foundCategory)categoryId=foundCategory.id;else{const {data:newCategory,error:catCreateError}=await supabase.from('menu_categories').insert({restaurant_id:rid,name:categoryName}).select('id').single();if(catCreateError)throw catCreateError;categoryId=newCategory.id;}const {error}=await supabase.from('menu_items').insert({restaurant_id:rid,category_id:categoryId,name,description:$('menuItemDescription').value.trim(),price,image_url,is_available:true});if(error)throw error;$('menuItemName').value='';$('menuItemDescription').value='';$('menuItemPrice').value='';$('menuItemPhoto').value='';showMessage('menuMessage','Menu item saved.','success');await loadMenuItems();
+  }catch(e){showMessage('menuMessage',e.message)}finally{b.disabled=false}});
+
+  async function loadLiveOrders(){const rid=$('ordersRestaurant').value;if(!rid){$('liveOrdersList').textContent='Choose a restaurant.';return}$('liveOrdersList').textContent='Loading orders...';try{const {data,error}=await supabase.from('orders').select('id,table_number,status,total,currency,created_at,order_items(id,item_name,quantity,unit_price)').eq('restaurant_id',rid).order('created_at',{ascending:false}).limit(100);if(error)throw error;if(!data?.length){$('liveOrdersList').textContent='No orders received yet.';$('kitchenOrdersList').textContent='No kitchen orders.';return;}const render=o=>`<div class="order-row"><div style="flex:1"><strong>Table ${safeText(o.table_number??'—')} · ${safeText(o.status||'NEW')}</strong><p class="small-note">${(o.order_items||[]).map(i=>`${safeText(i.quantity)} × ${safeText(i.item_name||'Item')}`).join(', ')}</p><b>${safeText(o.total??'—')} ${safeText(o.currency||'SSP')}</b><p class="small-note">${safeText(new Date(o.created_at).toLocaleString())}</p></div><div><select data-order-status="${safeText(o.id)}"><option ${o.status==='NEW'?'selected':''}>NEW</option><option ${o.status==='Cooking'?'selected':''}>Cooking</option><option ${o.status==='Ready'?'selected':''}>Ready</option><option ${o.status==='Served'?'selected':''}>Served</option></select><button class="btn btn-red btn-small" data-save-status="${safeText(o.id)}">Update</button></div></div>`;$('liveOrdersList').innerHTML=data.map(render).join('');$('kitchenOrdersList').innerHTML=data.filter(o=>o.status==='Cooking').map(render).join('')||'No orders cooking.';$('liveOrdersList').querySelectorAll('[data-save-status]').forEach(b=>b.onclick=async()=>{const id=b.dataset.saveStatus,status=$('liveOrdersList').querySelector(`[data-order-status="${CSS.escape(id)}"]`).value;const {error}=await supabase.from('orders').update({status}).eq('id',id).eq('restaurant_id',rid);if(error)alert(error.message);else loadLiveOrders()});}catch(e){$('liveOrdersList').textContent='Orders could not load: '+e.message+' (Check orders/order_items columns and RLS).';}}
+  $('reloadOrdersBtn').addEventListener('click',loadLiveOrders);$('ordersRestaurant').addEventListener('change',loadLiveOrders);
+  let orderSubscription=null;$('ordersRestaurant').addEventListener('change',()=>{if(orderSubscription){supabase.removeChannel(orderSubscription);orderSubscription=null;}const rid=$('ordersRestaurant').value;if(rid&&navigator.onLine){orderSubscription=supabase.channel('dinelink-orders-'+rid).on('postgres_changes',{event:'*',schema:'public',table:'orders',filter:'restaurant_id=eq.'+rid},()=>loadLiveOrders()).subscribe();}});
+  $('makeQrBtn').addEventListener('click',()=>{const rid=$('qrRestaurant').value,table=Number($('qrTableNumber').value),r=myRestaurantsData.find(x=>x.id===rid);if(!r){$('qrResult').textContent='Choose a restaurant.';return}if(!Number.isInteger(table)||table<1){$('qrResult').textContent='Enter a valid table number.';return}const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('restaurant',rid);url.searchParams.set('table',String(table));const link=url.toString();$('qrResult').innerHTML=`<div class="qr-box"><h3>${safeText(r.name)} — Table ${table}</h3><img alt="Table QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(link)}"><p class="small-note">${safeText(link)}</p><button class="btn btn-dark btn-small" id="copyQrLink">Copy menu link</button></div>`;$('copyQrLink').onclick=()=>navigator.clipboard?.writeText(link).then(()=>alert('Link copied')).catch(()=>alert(link));});
+  async function showCustomerMenuFromQr(){const params=new URLSearchParams(location.search),rid=params.get('restaurant'),table=params.get('table');if(!rid)return;const {data:r,error}=await supabase.from('restaurants').select('id,name,currency,description').eq('id',rid).single();if(error)return;const {data:items,error:itemErr}=await supabase.from('menu_items').select('id,name,description,price,image_url,is_available').eq('restaurant_id',rid).eq('is_available',true).order('name');if(itemErr)return;const section=document.createElement('section');section.className='section';section.id='customerQrMenu';section.innerHTML=`<div class="panel"><h2>${safeText(r.name)}</h2><p class="muted">Table ${safeText(table||'—')} · Customer menu</p><div id="customerMenuItems"></div><div class="form-group"><label>Your name (optional)</label><input id="qrCustomerName" placeholder="Name"></div><button class="btn btn-red" id="placeQrOrder">Place Order</button><div id="qrOrderMessage" class="message"></div></div>`;document.querySelector('main').prepend(section);const list=section.querySelector('#customerMenuItems');list.innerHTML=items.map(i=>`<div class="menu-item-row">${i.image_url?`<img src="${safeText(i.image_url)}">`:''}<div style="flex:1"><b>${safeText(i.name)}</b><p class="small-note">${safeText(i.description||'')}</p><b>${safeText(i.price)} ${safeText(r.currency||'SSP')}</b></div><input type="number" min="0" max="20" value="0" data-cart-item="${safeText(i.id)}" style="width:75px;padding:9px;border:1px solid var(--border);border-radius:9px"></div>`).join('')||'Menu is not available yet.';section.querySelector('#placeQrOrder').onclick=async()=>{const cart=items.map(i=>({item:i,qty:Number(section.querySelector(`[data-cart-item="${CSS.escape(i.id)}"]`).value)})).filter(x=>x.qty>0);if(!cart.length){showMessage('qrOrderMessage','Choose at least one item.');return}const total=cart.reduce((n,x)=>n+x.qty*Number(x.item.price),0);if(!navigator.onLine){const packet={restaurant_id:rid,restaurant_name:r.name,table_number:table,customer:section.querySelector('#qrCustomerName').value,items:cart.map(x=>({name:x.item.name,quantity:x.qty,price:x.item.price})),total,currency:r.currency||'SSP',created_at:new Date().toISOString()};const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(packet))));section.querySelector('#qrOrderMessage').innerHTML='Offline order QR — show this to the waiter:<br><img alt="Offline order QR" style="max-width:240px" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(encoded)+'"><p>'+safeText(JSON.stringify(packet))+'</p>';return}try{const {data:order,error}=await supabase.from('orders').insert({restaurant_id:rid,table_number:Number(table)||null,status:'NEW',total,currency:r.currency||'SSP',customer_name:section.querySelector('#qrCustomerName').value.trim()}).select('id').single();if(error)throw error;const rows=cart.map(x=>({order_id:order.id,item_name:x.item.name,quantity:x.qty,unit_price:x.item.price}));const {error:lineError}=await supabase.from('order_items').insert(rows);if(lineError)throw lineError;showMessage('qrOrderMessage','Order sent to the restaurant. Order #'+order.id,'success')}catch(e){showMessage('qrOrderMessage','Order was not sent: '+e.message)}};section.scrollIntoView({behavior:'smooth'});}
+
   async function updateInterface() {
     if(loadingInterface)return;
     loadingInterface=true;
@@ -557,7 +619,7 @@
         $("loginNav").textContent="My Dashboard";$("registerNav").classList.add("hidden");
         $("userEmail").textContent=currentUser.email||"";$("settingsEmail").value=currentUser.email||"";
         showSection("dashboardSection");showDashboardPage("overviewPage");loadPreferences();updateConnectionStatus();
-        await loadMyRestaurants();await fillRestaurantSettings();fillOfflineRestaurantChoices();refreshOfflineOrders();
+        await loadMyRestaurants();await fillRestaurantSettings();fillOfflineRestaurantChoices();fillRestaurantSelect("menuRestaurant");fillRestaurantSelect("ordersRestaurant");fillRestaurantSelect("qrRestaurant");refreshOfflineOrders();
       }else{
         $("loginNav").textContent="Login";$("registerNav").classList.remove("hidden");showSection(null);
       }
@@ -594,6 +656,7 @@
   }
   $("exploreBtn").addEventListener("click",()=>$("restaurants").scrollIntoView({behavior:"smooth"}));
   startApp();
+  showCustomerMenuFromQr().catch(e=>console.error("Customer menu error",e));
 </script>
 </body>
 </html>
