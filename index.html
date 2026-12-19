@@ -174,6 +174,7 @@
       <button class="dash-tab active" data-page="overviewPage">Overview</button>
       <button class="dash-tab" data-page="registerPage">Add Restaurant</button>
       <button class="dash-tab" data-page="myRestaurantsPage">My Restaurants</button>
+      <button class="dash-tab" data-page="offlineOrdersPage">Offline Orders</button>
       <button class="dash-tab" data-page="settingsPage">Settings</button>
     </div>
 
@@ -211,6 +212,21 @@
       </div>
     </div>
 
+    <div class="dashboard-page" id="offlineOrdersPage">
+      <div class="panel">
+        <div class="dashboard-header"><div><h3>Offline Order Book</h3><p class="muted">Save an order on this device when the internet is unavailable.</p></div><span class="status offline" id="offlineQueueCount">0 saved locally</span></div>
+        <div class="settings-note">Orders saved here stay on this device. They are clearly marked LOCAL ONLY until a verified server sync is configured. Do not treat them as confirmed cloud orders.</div>
+        <div class="form-group"><label>Restaurant</label><select id="offlineRestaurant"><option value="">Choose one of your restaurants</option></select></div>
+        <div class="form-group"><label>Customer name (optional)</label><input id="offlineCustomer" placeholder="Customer name"></div>
+        <div class="form-group"><label>Order details</label><textarea id="offlineOrderDetails" placeholder="Example: 2 chicken meals, 1 water"></textarea></div>
+        <div class="form-group"><label>Fulfilment</label><select id="offlineFulfilment"><option value="pickup">Pickup</option><option value="delivery">Delivery</option></select></div>
+        <div class="form-group"><label>Amount and currency (optional)</label><input id="offlineAmount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+        <button class="btn btn-red" id="saveOfflineOrderBtn">Save Order on This Device</button>
+        <div id="offlineOrderMessage" class="message"></div>
+      </div>
+      <div class="panel"><div class="dashboard-header"><h3>Saved Orders on This Device</h3><button class="btn btn-light btn-small" id="refreshOfflineOrdersBtn">Refresh</button></div><div id="offlineOrderList" class="loading">No local orders yet.</div></div>
+    </div>
+
     <!-- SETTINGS IS A SEPARATE TAB. AFTER SAVING, THE APP RETURNS TO OVERVIEW. -->
     <div class="dashboard-page" id="settingsPage">
       <div class="panel">
@@ -237,7 +253,7 @@
         <button class="btn btn-light" id="closeSettingsBtn">Close Settings</button>
       </div>
       <div class="panel"><h3>Account Security</h3><p class="muted">Sign out of your DineLink account on this device.</p><button class="btn btn-red" id="logoutBtn">Sign Out</button></div>
-      <div class="panel"><h3>About DineLink</h3><p class="muted">Every Restaurant. One Platform.</p><p class="muted" style="font-size:12px">Version 2.1.0</p></div>
+      <div class="panel"><h3>About DineLink</h3><p class="muted">Every Restaurant. One Platform.</p><p class="muted" style="font-size:12px">Version 2.2.0</p></div>
     </div>
   </section>
 </main>
@@ -358,9 +374,12 @@
         .eq("is_published",true).order("created_at",{ascending:false});
       if(error)throw error;
       publicRestaurants=data||[];
+      try{localStorage.setItem("dinelink_public_restaurants_cache",JSON.stringify(publicRestaurants));}catch(_){}
       renderRestaurants(publicRestaurants);
     }catch(error){
-      $("restaurantList").textContent="Could not load restaurants: "+error.message;
+      try{publicRestaurants=JSON.parse(localStorage.getItem("dinelink_public_restaurants_cache")||"[]");}catch(_){publicRestaurants=[];}
+      if(publicRestaurants.length){renderRestaurants(publicRestaurants);const note=document.createElement("p");note.className="settings-note";note.textContent="Showing the last saved restaurant list. It may be out of date because this device is offline.";$("restaurantList").prepend(note);}
+      else $("restaurantList").textContent="No saved restaurant list is available offline. Connect to the internet and refresh.";
       console.error("Public restaurant loading error:",error);
     }
   }
@@ -499,6 +518,37 @@
     }finally{button.disabled=false;button.textContent="Save Restaurant Changes";}
   });
 
+  // Local offline order book. This is deliberately device-local until the exact
+  // Supabase orders/order_items column definitions and RLS policies are verified.
+  const OFFLINE_ORDERS_KEY="dinelink_offline_orders_v1";
+  function readOfflineOrders(){try{return JSON.parse(localStorage.getItem(OFFLINE_ORDERS_KEY)||"[]");}catch(_){return []}}
+  function writeOfflineOrders(items){localStorage.setItem(OFFLINE_ORDERS_KEY,JSON.stringify(items));}
+  function refreshOfflineOrders(){
+    const items=readOfflineOrders();
+    $("offlineQueueCount").textContent=items.length+" saved locally";
+    if(!items.length){$("offlineOrderList").textContent="No local orders yet.";return;}
+    $("offlineOrderList").innerHTML=items.slice().reverse().map(o=>`<div class="restaurant-row"><strong>${safeText(o.restaurantName)}</strong><p class="muted" style="font-size:13px">${safeText(o.customer||"Walk-in customer")} · ${safeText(o.fulfilment)} · ${safeText(o.createdAt)}</p><p>${safeText(o.details)}</p><span class="status private">LOCAL ONLY — NOT SENT TO SERVER</span><p class="small-note">${o.amount? safeText(o.amount+" "+o.currency):"Amount not recorded"}</p></div>`).join("");
+  }
+  function fillOfflineRestaurantChoices(){
+    const sel=$("offlineRestaurant");if(!sel)return;sel.innerHTML='<option value="">Choose one of your restaurants</option>';
+    myRestaurantsData.forEach(r=>{const op=document.createElement("option");op.value=r.id;op.textContent=r.name;sel.appendChild(op);});
+  }
+  $("saveOfflineOrderBtn").addEventListener("click",()=>{
+    clearMessage("offlineOrderMessage");
+    const restaurant=myRestaurantsData.find(r=>r.id===$("offlineRestaurant").value);
+    const details=$("offlineOrderDetails").value.trim();
+    if(!restaurant){showMessage("offlineOrderMessage","Choose one of your restaurants first.");return;}
+    if(details.length<3){showMessage("offlineOrderMessage","Enter the order details.");return;}
+    const amount=$("offlineAmount").value.trim();
+    if(amount&&(!Number.isFinite(Number(amount))||Number(amount)<0)){showMessage("offlineOrderMessage","Enter a valid amount.");return;}
+    const items=readOfflineOrders();
+    items.push({localId:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),restaurantId:restaurant.id,restaurantName:restaurant.name,customer:$ ("offlineCustomer").value.trim(),details,fulfilment:$("offlineFulfilment").value,amount,currency:restaurant.currency||"SSP",createdAt:new Date().toLocaleString(),syncStatus:"local_only"});
+    try{writeOfflineOrders(items);}catch(e){showMessage("offlineOrderMessage","Could not save this order on the device. Device storage may be full.");return;}
+    $("offlineCustomer").value="";$("offlineOrderDetails").value="";$("offlineAmount").value="";
+    showMessage("offlineOrderMessage","Order saved on this device. It is not yet a confirmed online order.","success");refreshOfflineOrders();
+  });
+  $("refreshOfflineOrdersBtn").addEventListener("click",refreshOfflineOrders);
+
   async function updateInterface() {
     if(loadingInterface)return;
     loadingInterface=true;
@@ -507,7 +557,7 @@
         $("loginNav").textContent="My Dashboard";$("registerNav").classList.add("hidden");
         $("userEmail").textContent=currentUser.email||"";$("settingsEmail").value=currentUser.email||"";
         showSection("dashboardSection");showDashboardPage("overviewPage");loadPreferences();updateConnectionStatus();
-        await loadMyRestaurants();await fillRestaurantSettings();
+        await loadMyRestaurants();await fillRestaurantSettings();fillOfflineRestaurantChoices();refreshOfflineOrders();
       }else{
         $("loginNav").textContent="Login";$("registerNav").classList.remove("hidden");showSection(null);
       }
@@ -515,7 +565,7 @@
   }
 
   $("overviewRefreshBtn").addEventListener("click",async()=>{
-    await loadMyRestaurants();await loadRestaurants();await fillRestaurantSettings();
+    await loadMyRestaurants();await loadRestaurants();await fillRestaurantSettings();fillOfflineRestaurantChoices();refreshOfflineOrders();
   });
 
   $("logoutBtn").addEventListener("click",async()=>{
